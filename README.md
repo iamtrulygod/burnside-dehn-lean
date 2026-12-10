@@ -110,6 +110,16 @@ W20 = arXiv:2010.05381 §6):
   q-band (true for a-trapezia, which are not defined here as subdiagrams). The papers' union of coverings need not be
   a covering (a cell of a common q-band can be a single-cell member of one covering and lie in an a-trapezium of
   another); the proof drops such single-cell members.
+* `GWeightConvex`: the overlap hypothesis of Lemma 9.12 reduced to a property of each special subdiagram. A set of
+  cells is q-convex (`SDiagram.IsQConvex`) if it meets every q-band in an interval of the band; two q-convex sets
+  that meet inside a q-band meet in a segment of it, which is a q-band (`SDiagram.isQBandCells_inter`); hence
+  Lemma 9.12 for q-convex special subdiagrams with nonnegative G-weights (`SDiagram.wtG_le_sum_gData_of_convex`).
+* `ThetaAnnulusRegion`: the general part of W25 Lemma 9.1(1) (W20 Lemma 8.3(1)). In a dipole-free diagram over
+  `M_Ω(S)`, the subdiagram bounded by a θ-annulus (its cells and the cells on its inner side, the side without
+  contour darts) has no (θ, q)-cells (`SDiagram.lemma_9_1_one`): the cells of the annulus have no q-edges and are
+  (θ, a)-cells (`SDiagram.not_qDart_tAnnulus`, `SDiagram.isTACell_tAnnulus`), and neither do the cells inside it
+  (`SDiagram.not_qDart_inside_tAnnulus`). A maximal q-band through such a q-edge runs from contour to contour, so it
+  leaves the region in both directions and crosses the annulus twice.
 * `ACellSelfGlue`: W25 Lemma 8.4 (W20 Lemma 8.2) is false for a-bands of length 0, that is, for an a-cell glued to
   itself along an a-edge. The paper's argument (the contour label of the a-cell is cyclically reduced, so the band
   has positive length) only excludes consecutive edges. Counterexample (`not_no_aBand_two_ends`, `exists_selfGlued`):
@@ -227,10 +237,19 @@ are equal in F(Y); the bottom of the paper's j-th band is the top label of that 
 false for a-bands of length 0 and is proved for a-bands of positive length (see `ACellSelfGlue`). The (θ, q)- and
 (θ, a)-statements of Lemmas 7.1 and 8.3 hold for any θ-band and any q-band (a-band) over every `IsSPres`
 presentation, including G(S), G_Ω(S), M_Ω(S) and the disk presentations, without the papers' condition on corner
-cells (`AnnuliOmegaAnnulus`). Not done: a-trapezia as subdiagrams, so the special subdiagrams of the G-weight (big
-and impeding a-trapezia) and the fact that two of them meet inside a q-band only in a q-band are hypotheses of
-W25 Lemma 9.12 (`GWeight`); and the results of W25 §9–13 marked as not formalized in `notes/CITED.md` (among them
-9.1, 9.20, 9.21, 10.1, 10.2, 10.9, 10.15).
+cells (`AnnuliOmegaAnnulus`). Not done: a-trapezia as subdiagrams of a diagram. The special subdiagrams of the
+G-weight (big and impeding a-trapezia) are a hypothesis of W25 Lemma 9.12, and so is their q-convexity
+(`GWeightConvex`). Big and impeding depend on the machine (bases, Move-full bases, step histories). Q-convexity of an
+a-trapezium needs the a-trapezium as the set of cells bounded by its contour `p₁⁻¹q₁p₂q₂⁻¹` in the diagram; a
+q-band entering it through `q₁` or `q₂` cannot leave and re-enter, since it would cross the bottom or the top θ-band
+twice. Of W25 Lemma 9.1 (W20 Lemma 8.3) only the absence of (θ, q)-cells in the region of a θ-annulus is done
+(`ThetaAnnulusRegion`); not done are the contour label of that region (a word over the tape alphabet of the
+special input sector, which depends on the machine) and part (2) (no θ-annuli in M-minimal diagrams, which needs
+the definition of M-minimal and Lemma 8.4 for a-bands of length 0, false as printed). Not done either: the
+designs lemma W25 10.15 (Ol'shanskii's Lemma 8.2). Its source is not among the references used here, and a model
+must keep the planarity of the arcs: without it the statement fails (arcs as paths in the tree dual to the chords
+can be long with small pairwise overlaps). Also not done: the other results of W25 §9–13 marked as not formalized
+in `notes/CITED.md` (among them 9.20, 9.21, 10.1, 10.2, 10.9).
 
 ## Plan
 

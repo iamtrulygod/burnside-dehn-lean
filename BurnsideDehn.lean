@@ -65,6 +65,8 @@ import BurnsideDehn.SDiagram.DiskWeight
 import BurnsideDehn.SDiagram.AnnuliOmegaCrossT
 import BurnsideDehn.SDiagram.AnnuliOmegaAnnulus
 import BurnsideDehn.SDiagram.GWeight
+import BurnsideDehn.SDiagram.GWeightConvex
+import BurnsideDehn.SDiagram.ThetaAnnulusRegion
 import BurnsideDehn.SDiagram.ACellSelfGlue
 import BurnsideDehn.SDiagram.Lemma34
 import BurnsideDehn.SDiagram.GroupOmega
