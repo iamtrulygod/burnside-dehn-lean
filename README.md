@@ -77,6 +77,16 @@ W20 = arXiv:2010.05381 §6):
   (q-edge) lies on a maximal θ-band (q-band) that starts and ends on the contour
   (`exists_maximal_tBand_of_dipoleFree`, `exists_maximal_qBand_of_dipoleFree`; every maximal band ends on the contour
   by `Diagram.IsMaximal.ends_on_contour`). The `_of_isMinimal` versions remain.
+* `AnnuliOmega`, `AnnuliOmegaCross`: W25 Lemma 7.1 / §7.2 and Lemmas 8.3–8.4 (W20 §6.2, Lemmas 8.1–8.2) over
+  M_Ω(S), G(S), G_Ω(S) and the disk presentations, for dipole-free diagrams over any presentation with `IsSPres S P`
+  (every relator is a relator of M(S) or has no θ-letters and only positive q-letters): no q-annuli and no a-annuli
+  (`IsSPres.no_qAnnulus`, `IsSPres.no_aAnnulus`, `no_qAnnulus_mΩ`, `no_aAnnulus_mΩ`). Over M_Ω(S) there can be
+  θ-annuli (W20 Lemma 8.3, W25 Lemma 9.1), so chords are found by walking along θ-bands into the inner side of a
+  cycle of cells (`Diagram.IsCellCycle.exists_walk`). Over M_Ω(S) a θ-band and a q-band share at most one cell and
+  there are no (θ, q)-annuli (`tBand_qBand_cross_at_most_once_mΩ`, `no_crossAnnulus_mΩ`); over `IsSPres`
+  presentations this is proved for q-bands running from contour to contour. A θ-band running from contour to contour
+  and an a-band share at most one cell (`IsSPres.tBand_aBand_cross_at_most_once`). No a-band of positive length has
+  both ends on one a-cell (`IsSPres.no_aBand_two_ends_aCell`).
 * `TrapeziumBand`, `Trapezium`, `TrapeziumBuild`: trapezia (W25 §7.3, W20 §6.3). The band lemma for cyclic
   S-machines (W20 Lemma 6.2, `IsTBand.exists_admits`): in a dipole-free diagram over M_Ω(S), the trimmed side of a
   θ-band whose first and last cells are (θ, q)-cells spells a θ-admissible word W, and its other side spells W·θ. A
@@ -128,6 +138,23 @@ W20 = arXiv:2010.05381 §6):
   G_Ω(S); (d) also holds in the sharper form l_a − l_b ≤ m ≤ l_a + l_b; the strict inequality of Lemma 8.5 (2) needs
   J ≥ 1; in (4) the bead v₂ lies on the arc from v₁ to v₃, as the paper's y₁, y₂ presuppose; removals are stated
   with the removed bead first (necklaces are lists up to rotation).
+* `DiskPres`, `DiskWeight`: disks and weights (W25 §8.2, W20 §7.2). The disk presentations `gDiskPres S Dw` and
+  `gΩDiskPres S Ω Dw` add the written-out configurations of a set `Dw` to the relators of G(S) and G_Ω(S); W25's set
+  for its machine-specific ℓ is `diskConfigs S ℓ`. W25 Lemma 8.2 (W20 Lemma 7.2) as in the papers: when every rule
+  locks the Q_N Q_0-sector, the trapezium of a computation of configurations has both sides labelled by the copy of
+  the history in the letters θ₀^{±1} (`cEq_comp_config`, `exists_diagram_of_comp_config`), and one hub then gives a
+  diagram for an accepted configuration with at most t·K + 1 cells (`exists_diagram_of_accepts`,
+  `lemma_8_2_of_trapezium`); hence the disk presentations present G(S) and G_Ω(S) when Y_{s+1} = ∅ (`gDiskEquiv`,
+  `gΩDiskEquiv`). Lemma 8.3 (for (θ, q) and (θ, a) in the contour-to-contour form) and Lemma 8.4 over the disk
+  presentation of G_Ω(S) (`no_qAnnulus_gΩDisk`, `no_aAnnulus_gΩDisk`, `tBand_qBand_cross_at_most_once_gΩDisk`,
+  `tBand_aBand_cross_at_most_once_gΩDisk`, `no_aBand_two_ends_gΩDisk`); they use only that disk relators have no
+  θ-letters and only positive q-letters. The weight `wt` is the sum over cells of 1, C₁|∂Π|² or φ_{C₁}(‖∂Π‖), with
+  φ_C(x) = C x² f₂(C x); φ_C is nondecreasing and superadditive, and φ_C(x − y) ≤ φ_C(x) − C x y f₂(C x) for
+  0 ≤ y ≤ x (`phiC_monotoneOn`, `phiC_add_le`, `phiC_sub_le`), assuming C ≥ 0, f₂ nondecreasing on [0, ∞) and
+  f₂(0) ≥ 0 (implied by the papers' hypotheses; the papers state the last inequality for x ≥ y only, and it fails
+  for some y < 0). Differences: ℓ is a parameter (the set `Dw`); |∂Π| is the modified length of the relator and
+  ‖∂Π‖ its number of letters; the hub gets the disk weight; that φ_C on ℕ is equivalent to n²f₂(n) is not
+  formalized.
 
 Differences from the papers in `SDiagram`: the relators of M(S) and the hub are reduced words for the relators of
 `s-machine-emulation-lean` (the same relation sets, `mk_image_mRels`, `mk_image_gRels`), but each relator ω ∈ Ω of
@@ -146,8 +173,10 @@ the contour, and `exists_decomp` connects them; the band lemma and Lemma 7.2 ass
 M(S) and G(S) only for cyclic recognizing S-machines; for a non-cyclic hardware the Lean M(S) still has the
 relations of the wrap-around sector, so a θ-band can carry a base `Q_N Q_0` that is not admissible), while Lemma 7.1
 holds for every S-machine; a side of a band spells a word (`Spells`) when the state letters agree and the tape words
-are equal in F(Y); the bottom of the paper's j-th band is the top label of that band in the band API. Not done:
-analogues of Lemma 7.1 over M_Ω(S), G(S), G_Ω(S) beyond the generic layer of `Annuli`.
+are equal in F(Y); the bottom of the paper's j-th band is the top label of that band in the band API. Not done: the
+(θ, q)- and (θ, a)-annulus statements of Lemmas 7.1 and 8.3 over G(S), G_Ω(S) and the disk presentations for bands
+that end on a hub, a disk or an a-cell (proved for bands running from contour to contour); Lemma 8.4 for a-bands
+of length 0 (an a-cell glued to itself along an a-edge).
 
 ## Plan
 

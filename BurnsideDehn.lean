@@ -25,6 +25,8 @@ import BurnsideDehn.SDiagram.AnnuliCross
 import BurnsideDehn.SDiagram.AnnuliA
 import BurnsideDehn.SDiagram.AnnuliClosed
 import BurnsideDehn.SDiagram.AnnuliReduced
+import BurnsideDehn.SDiagram.AnnuliOmega
+import BurnsideDehn.SDiagram.AnnuliOmegaCross
 import BurnsideDehn.SDiagram.TrapeziumBand
 import BurnsideDehn.SDiagram.Trapezium
 import BurnsideDehn.SDiagram.TrapeziumBuild
@@ -58,6 +60,8 @@ import BurnsideDehn.Diagram.Mixture
 import BurnsideDehn.SDiagram.Length
 import BurnsideDehn.SDiagram.LengthBands
 import BurnsideDehn.SDiagram.Mixture
+import BurnsideDehn.SDiagram.DiskPres
+import BurnsideDehn.SDiagram.DiskWeight
 
 /-!
 # Torsion Subgroups of Groups with Quadratic Dehn Function
