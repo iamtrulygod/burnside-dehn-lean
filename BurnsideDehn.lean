@@ -9,6 +9,11 @@ import BurnsideDehn.Diagram.Constructions
 import BurnsideDehn.Diagram.VanKampen
 import BurnsideDehn.Diagram.DehnFunction
 import BurnsideDehn.Diagram.Dipole
+import BurnsideDehn.Diagram.MapCut
+import BurnsideDehn.Diagram.Subdiagram
+import BurnsideDehn.Diagram.Paste
+import BurnsideDehn.Diagram.Band
+import BurnsideDehn.Diagram.Annulus
 
 /-!
 # Torsion Subgroups of Groups with Quadratic Dehn Function

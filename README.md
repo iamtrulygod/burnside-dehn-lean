@@ -20,6 +20,22 @@ removal, so diagrams of minimal area are dipole-free. Differences from §2.1 of 
 singular disk diagrams) and may have extra closed components; "dipole-free" only excludes cancellable pairs of cells
 sharing an edge, which is weaker than "reduced" in the paper.
 
+Also done: a combinatorial Jordan curve theorem (`MapCut`: cutting a genus-zero map along a simple closed path raises
+the Euler characteristic by 2 and adds exactly one component, so the path separates; derived from openai/math's Euler
+bound); the subdiagram bounded by a simple closed path, its contour label, and area inside + area outside = area
+(`Subdiagram`); cutting out such a subdiagram and pasting in any diagram with the same contour label, with the area
+changing accordingly (`Paste`); `Z`-bands for any set `Z` of generators, their sides, maximal bands, and "if every cell
+with a `Z`-edge has exactly two, with opposite signs, maximal bands end on the contour" (`Band`); two bands cross at
+most once when there are no `(Z₁, Z₂)`-annuli (`Band.cross_at_most_once`); the inside of a `Z`-annulus, nesting, the
+existence of an innermost `Z`-annulus (no `Z`-edges inside), the resulting generic "no `Z`-annuli" step of §6.2
+(Lemma 6.1) and of Lemma 7.1 of arXiv:2509.17841, and, without `Z`-annuli, a maximal band through every `Z`-edge with both
+ends on the contour (`Annulus`). Differences: the two sides of a path are described only for the component of the
+diagram containing the path, and the results on annuli assume a connected diagram with nonempty contour; the
+subdiagram and the paste are for the side of the path not containing the exterior face; `(Z₁, Z₂)`-annuli do not require the paper's condition on the corner cells, so the hypothesis "no
+such annuli" of `cross_at_most_once` is stronger than the paper's; the presentation-specific step (an innermost annulus
+cannot have a `Z`-free inside) is a hypothesis of `no_annulus_of_innermost`; band sides are lists of darts, and that
+they are simple paths is not proved; diagrams are only assumed dipole-free, no stronger notion of "reduced" is used.
+
 ## Plan
 
 1. Van Kampen diagrams over a presentation as planar maps, with the lemma "diagram ↔ product of conjugates", and
