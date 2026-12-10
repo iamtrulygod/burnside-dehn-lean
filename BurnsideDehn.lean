@@ -26,6 +26,13 @@ import BurnsideDehn.SDiagram.AnnuliA
 import BurnsideDehn.SDiagram.TrapeziumBand
 import BurnsideDehn.SDiagram.Trapezium
 import BurnsideDehn.SDiagram.TrapeziumBuild
+import BurnsideDehn.SDiagram.TrapeziumConstrEmb
+import BurnsideDehn.SDiagram.TrapeziumConstrStrip
+import BurnsideDehn.SDiagram.TrapeziumConstrBand
+import BurnsideDehn.SDiagram.TrapeziumConstrZip
+import BurnsideDehn.SDiagram.TrapeziumConstrPrep
+import BurnsideDehn.SDiagram.TrapeziumConstrDef
+import BurnsideDehn.SDiagram.TrapeziumConstr
 
 /-!
 # Torsion Subgroups of Groups with Quadratic Dehn Function

@@ -72,6 +72,17 @@ W20 = arXiv:2010.05381 §6):
   history of the trapezium (`Trapezium.exists_comp`, `Trapezium.exists_reducedComp`). The algebraic and area content
   of W25 Lemma 7.3: every computation W₀ → ⋯ → W_t gives a diagram over M(S) with contour label p₁⁻¹W₀p₂W_t⁻¹, the
   history on p₂, and at most t·max‖W_i‖ cells (`exists_diagram_of_comp`).
+* `TrapeziumConstr*`: W25 Lemma 7.3 by an explicit construction. A computation W₀ → ⋯ → W_t (t ≥ 1) with history H
+  gives a diagram over any presentation containing the relators of M(S), one θ-band per rule application, with a
+  trapezium whose trimmed bottom spells W₀, trimmed top spells W_t, history H and height t, and at most t·max‖W_i‖
+  cells (`exists_spTrapezium`). `TrapeziumConstrEmb` follows cells and edges through the van Kampen constructions
+  (one cell, rotation, disjoint union, folding two contour edges, folding a freely trivial contour segment);
+  `TrapeziumConstrStrip` builds strips of cells and shows they are bands; `TrapeziumConstrBand` builds the θ-band of
+  one rule application; `TrapeziumConstrZip` glues two band sides that spell the same word; `TrapeziumConstrPrep`
+  prepares a band for gluing; `TrapeziumConstr` stacks the bands. The trapezium is an `SpTrapezium`
+  (`TrapeziumConstrDef`): consecutive bands meet along words that spell the same S-machine word rather than along
+  equal words, since literal equality fails for trapezia in general (the file gives an example); every `Trapezium` is
+  an `SpTrapezium`, and Lemma 7.2 holds for `SpTrapezium` (`SpTrapezium.exists_reducedComp`).
 
 Differences from the papers in `SDiagram`: the relators of M(S) and the hub are reduced words for the relators of
 `s-machine-emulation-lean` (the same relation sets, `mk_image_mRels`, `mk_image_gRels`), but each relator ω ∈ Ω of
@@ -88,7 +99,8 @@ its decomposition into θ-bands, which W25 obtains from Lemma 7.1 for a diagram 
 the band lemma and Lemma 7.2 assume a cyclic S-machine and a dipole-free diagram; a side of a band spells a word
 (`Spells`) when the state letters agree and the tape words are equal in F(Y); the bottom of the paper's j-th band is
 the top label of that band in the band API. Not done: analogues of Lemma 7.1 over M_Ω(S), G(S), G_Ω(S) beyond the
-generic layer of `Annuli`; trapezia defined by their boundary; that the diagram of Lemma 7.3 is a reduced trapezium.
+generic layer of `Annuli`; trapezia defined by their boundary; that the diagram built for Lemma 7.3 is dipole-free (the
+papers' trapezia are reduced diagrams).
 
 ## Plan
 
