@@ -87,6 +87,37 @@ W20 = arXiv:2010.05381 §6):
   presentations this is proved for q-bands running from contour to contour. A θ-band running from contour to contour
   and an a-band share at most one cell (`IsSPres.tBand_aBand_cross_at_most_once`). No a-band of positive length has
   both ends on one a-cell (`IsSPres.no_aBand_two_ends_aCell`).
+* `AnnuliOmegaCrossT`: W25 Lemma 8.3(a) (W20 Lemma 8.1(1)) with the roles exchanged: over `IsSPres` presentations,
+  a θ-band running from contour to contour and any q-band (which may end on a hub or a disk) share at most one cell
+  (`IsSPres.no_crossBigonQ`, `IsSPres.tBand_qBand_cross_at_most_once'`, `tBand_qBand_cross_at_most_once_gΩDisk'`,
+  `tBand_qBand_cross_at_most_once_gDisk'`). The corners of the bigon are controlled by walking along the θ-band.
+* `ACellSelfGlue`: W25 Lemma 8.4 (W20 Lemma 8.2) is false for a-bands of length 0, that is, for an a-cell glued to
+  itself along an a-edge. The paper's argument (the contour label of the a-cell is cyclically reduced, so the band
+  has positive length) only excludes consecutive edges. Counterexample (`not_no_aBand_two_ends`, `exists_selfGlued`):
+  for a machine with no rules, tape letters a, b, c in one sector and Ω = {a b a⁻¹ c, b}, every diagram of least area
+  for the word c over the disk presentation of G_Ω(S) (such diagrams exist, have two cells and are dipole-free) glues
+  the cell a b a⁻¹ c to itself along its two a-edges. The diagram uses only a-cells, so the same picture arises over
+  the papers' machines whenever Ω contains a u a⁻¹ v and u for nonempty words u, v in other letters (in the Burnside
+  case, a bⁿ a⁻¹ cⁿ and bⁿ). The corrected statement, for a-bands of positive length, is `no_aBand_two_ends_gΩDisk`
+  / `IsSPres.no_aBand_two_ends_aCell`.
+* `Lemma34`: W20 Lemma 3.4 (W25 Lemma 2.5; Lemma 3.6 of Ol'shanskii–Sapir) for computations with base Q_i Q_i⁻¹
+  (`lemma_3_4_left`) or Q_i⁻¹ Q_i (`lemma_3_4_right`), from `SMachineEmulation.SMachine.ReducedComp.lemma_2_5_left/right`.
+  "Different letters" is read as different letters of Y (with a and a⁻¹ allowed, the history θθ′ gives tape words
+  u, a u a⁻¹, u, against the printed bound); the lengths |u_j| are free-group norms of the tape words.
+* `GroupOmega`: the general step of W20 Lemma 11.2 / W25 Lemma 12.2: if the a-relators Ω are consequences of a set
+  rels₁ ⊆ F(Y) whose elements are trivial in G(S), the identity on the generators gives G(S) ≅ G_Ω(S)
+  (`lemma_11_2`, `gΩGroupEquiv`, `lemma_11_2_gPres`, and `lemma_11_2_gΩDisk` for the disk presentation). That the
+  relators hold in G(M) (W20 Lemma 11.1, W25 Lemma 12.1) is specific to the papers' machines and is a hypothesis.
+* `InitialEmbedding` (outside `SDiagram`): W25 Lemmas 13.1, 13.3 and 13.5, the initial embedding x ↦ x_{x,0}⋯x_{x,M−1}
+  of G = ⟨X | R⟩ into G̃ = ⟨X̃ | R̃⟩: injective for M ≥ 1 (`embed_injective`), |φ(g)|_X̃ = M|g|_X
+  (`wordLength_embed`, `wordLength_embed_inv_mul`), and G̃₁ ≅ G̃₂ for R₂ ⊆ R₁ presenting the same group (`tildeEquiv`).
+  W25 cites 13.1–13.3 as Lemmas 3.2–3.4 of W20 but attributes the construction to Section 3 of Wagner, *Malnormal
+  subgroups of finitely presented groups* (2024); W20's Lemmas 3.2–3.4 are about S-machines. The proofs here are
+  elementary (retractions x_{x,j′} ↦ x or 1) instead of diagrammatic, and Lemma 13.5 does not use Lemma 13.2.
+  Relators are elements of F(X) (Mathlib's `PresentedGroup`); a presentation `P` of this library has group
+  `PresentedGroup (FreeGroup.mk '' P.rels)`. The presentation P̃ as a `Presentation` (relators r̃ as words) is not built.
+* `notes/CITED.md`: the results W25 Sections 9–13 cite from W20 and other papers, where they are used, whether they
+  are machine-independent, and their Lean names.
 * `TrapeziumBand`, `Trapezium`, `TrapeziumBuild`: trapezia (W25 §7.3, W20 §6.3). The band lemma for cyclic
   S-machines (W20 Lemma 6.2, `IsTBand.exists_admits`): in a dipole-free diagram over M_Ω(S), the trimmed side of a
   θ-band whose first and last cells are (θ, q)-cells spells a θ-admissible word W, and its other side spells W·θ. A
@@ -173,10 +204,14 @@ the contour, and `exists_decomp` connects them; the band lemma and Lemma 7.2 ass
 M(S) and G(S) only for cyclic recognizing S-machines; for a non-cyclic hardware the Lean M(S) still has the
 relations of the wrap-around sector, so a θ-band can carry a base `Q_N Q_0` that is not admissible), while Lemma 7.1
 holds for every S-machine; a side of a band spells a word (`Spells`) when the state letters agree and the tape words
-are equal in F(Y); the bottom of the paper's j-th band is the top label of that band in the band API. Not done: the
-(θ, q)- and (θ, a)-annulus statements of Lemmas 7.1 and 8.3 over G(S), G_Ω(S) and the disk presentations for bands
-that end on a hub, a disk or an a-cell (proved for bands running from contour to contour); Lemma 8.4 for a-bands
-of length 0 (an a-cell glued to itself along an a-edge).
+are equal in F(Y); the bottom of the paper's j-th band is the top label of that band in the band API. Lemma 8.4 is
+false for a-bands of length 0 and is proved for a-bands of positive length (see `ACellSelfGlue`). Not done: the
+(θ, q)-statements of Lemmas 7.1 and 8.3 over G(S), G_Ω(S) and the disk presentations when both the θ-band and the
+q-band may end on a hub or a disk (proved when one of them runs from contour to contour: `AnnuliOmegaCross` and
+`AnnuliOmegaCrossT`), and the (θ, a)-statements when the θ-band does not run from contour to contour. In the general
+case a corner of the bigon can have the continuations of both bands inside it (for instance when the θ-band closes
+up around the q-band segment); the papers exclude this with their condition on corner cells and with θ-bands that
+cannot end inside, which the Lean statements do not assume.
 
 ## Plan
 
@@ -185,8 +220,9 @@ of length 0 (an a-cell glued to itself along an a-edge).
    `greendlinger-dehn-lean` (pair-fold complexes; not planar maps).
 2. Bands (q-, θ-, a-bands), annuli and trapezia in diagrams over the groups of S-machines; the machines M₁, M₂, M₃ of
    the paper (S-machines from `s-machine-emulation-lean`).
-3. The lemmas that the 2025 paper `dehn-embedding-lean` cites: Lemma 3.4, Section 8.6 (impeding a-trapezia, G-weight),
-   Lemma 8.11, Sections 11.1–11.2 (Lemmas 11.1–11.6), and what they need.
+3. The lemmas that the 2025 paper `dehn-embedding-lean` cites: Lemma 3.4 (done, `Lemma34`), Section 8.6 (impeding
+   a-trapezia, G-weight), Lemma 8.11, Sections 11.1–11.2 (Lemmas 11.1–11.6), and what they need; see
+   `notes/CITED.md` for the full list and its status.
 4. The main theorem.
 
 Uses: `s-machine-emulation-lean` (S-machines). Used by: `dehn-embedding-lean`.

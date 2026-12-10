@@ -62,6 +62,11 @@ import BurnsideDehn.SDiagram.LengthBands
 import BurnsideDehn.SDiagram.Mixture
 import BurnsideDehn.SDiagram.DiskPres
 import BurnsideDehn.SDiagram.DiskWeight
+import BurnsideDehn.SDiagram.AnnuliOmegaCrossT
+import BurnsideDehn.SDiagram.ACellSelfGlue
+import BurnsideDehn.SDiagram.Lemma34
+import BurnsideDehn.SDiagram.GroupOmega
+import BurnsideDehn.InitialEmbedding
 
 /-!
 # Torsion Subgroups of Groups with Quadratic Dehn Function
