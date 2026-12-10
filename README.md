@@ -91,6 +91,25 @@ W20 = arXiv:2010.05381 §6):
   a θ-band running from contour to contour and any q-band (which may end on a hub or a disk) share at most one cell
   (`IsSPres.no_crossBigonQ`, `IsSPres.tBand_qBand_cross_at_most_once'`, `tBand_qBand_cross_at_most_once_gΩDisk'`,
   `tBand_qBand_cross_at_most_once_gDisk'`). The corners of the bigon are controlled by walking along the θ-band.
+* `AnnuliOmegaAnnulus`: W25 Lemma 8.3(a, b) (W20 Lemma 8.1(1, 2)) for every θ-band: every band is a segment of a
+  maximal band or of an annulus (`IsBand.exists_maximal_or_annulus`); a θ-annulus crosses any q-band (which may end on
+  a hub or a disk) and any a-band at most once (`IsSPres.tAnnulus_qBand_cross_at_most_once`,
+  `IsSPres.tAnnulus_aBand_cross_at_most_once`); hence any θ-band and any q-band (a-band) share at most one cell
+  (`IsSPres.anyTBand_qBand_cross_at_most_once`, `IsSPres.anyTBand_aBand_cross_at_most_once`, with versions `_mΩ`,
+  `_gΩDisk`, `_gDisk`). No condition on corner cells is assumed: at a corner of the bigon, either the inner side of
+  the cycle lies in a side of the other band, or the incoming θ-edge of the annulus lies inside the cycle, and walking
+  along the annulus shows that the second case happens at both corners or at neither; a θ-band starting inside the
+  bigon cannot end on the annulus at a corner, since it would then be a segment of the annulus.
+* `GWeight`: the G-weight of W25 §9.4 (W20 §8.6) for an abstract family of special subdiagrams (big and impeding
+  a-trapezia, which depend on the machine) with given G-weights, subdiagrams being represented by their sets of
+  cells: coverings (`GWeight.Data.IsCovering`), `wt_G` as the least G-weight of a covering (`GWeight.Data.wtG`,
+  attained: `exists_isCovering_eq`), `wt_G ≤ wt` (`wtG_le_sum_wt`, `SDiagram.wtG_le_wt`), the papers' G-weight of a
+  special subdiagram `min(wt/2, B)` (`GWeight.capGw`), and W25 Lemma 9.12 (W20 Lemma 8.10, `GWeight.Data.wtG_le_sum`,
+  `SDiagram.wtG_le_sum_gData` with overlaps along q-bands). The proof needs two facts the papers use without comment,
+  taken as hypotheses: G-weights are nonnegative, and two special subdiagrams that meet inside a q-band meet in a
+  q-band (true for a-trapezia, which are not defined here as subdiagrams). The papers' union of coverings need not be
+  a covering (a cell of a common q-band can be a single-cell member of one covering and lie in an a-trapezium of
+  another); the proof drops such single-cell members.
 * `ACellSelfGlue`: W25 Lemma 8.4 (W20 Lemma 8.2) is false for a-bands of length 0, that is, for an a-cell glued to
   itself along an a-edge. The paper's argument (the contour label of the a-cell is cyclically reduced, so the band
   has positive length) only excludes consecutive edges. Counterexample (`not_no_aBand_two_ends`, `exists_selfGlued`):
@@ -205,13 +224,13 @@ M(S) and G(S) only for cyclic recognizing S-machines; for a non-cyclic hardware 
 relations of the wrap-around sector, so a θ-band can carry a base `Q_N Q_0` that is not admissible), while Lemma 7.1
 holds for every S-machine; a side of a band spells a word (`Spells`) when the state letters agree and the tape words
 are equal in F(Y); the bottom of the paper's j-th band is the top label of that band in the band API. Lemma 8.4 is
-false for a-bands of length 0 and is proved for a-bands of positive length (see `ACellSelfGlue`). Not done: the
-(θ, q)-statements of Lemmas 7.1 and 8.3 over G(S), G_Ω(S) and the disk presentations when both the θ-band and the
-q-band may end on a hub or a disk (proved when one of them runs from contour to contour: `AnnuliOmegaCross` and
-`AnnuliOmegaCrossT`), and the (θ, a)-statements when the θ-band does not run from contour to contour. In the general
-case a corner of the bigon can have the continuations of both bands inside it (for instance when the θ-band closes
-up around the q-band segment); the papers exclude this with their condition on corner cells and with θ-bands that
-cannot end inside, which the Lean statements do not assume.
+false for a-bands of length 0 and is proved for a-bands of positive length (see `ACellSelfGlue`). The (θ, q)- and
+(θ, a)-statements of Lemmas 7.1 and 8.3 hold for any θ-band and any q-band (a-band) over every `IsSPres`
+presentation, including G(S), G_Ω(S), M_Ω(S) and the disk presentations, without the papers' condition on corner
+cells (`AnnuliOmegaAnnulus`). Not done: a-trapezia as subdiagrams, so the special subdiagrams of the G-weight (big
+and impeding a-trapezia) and the fact that two of them meet inside a q-band only in a q-band are hypotheses of
+W25 Lemma 9.12 (`GWeight`); and the results of W25 §9–13 marked as not formalized in `notes/CITED.md` (among them
+9.1, 9.20, 9.21, 10.1, 10.2, 10.9, 10.15).
 
 ## Plan
 
