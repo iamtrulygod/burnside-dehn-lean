@@ -39,11 +39,14 @@ minimal diagram
 * `tBand_qBand_cross_at_most_once`: without `(θ, q)`-annuli, a θ-band and a q-band have at most
   one common cell.
 
-## Where this stops
+## The presentation-specific step
 
-The remaining step of Lemma 7.1 is the presentation-specific one: a θ-annulus of a reduced diagram
-over `M(S)` cannot bound a region without cells (and similarly for q-annuli, a-annuli and
-`(θ, q)`-annuli). It is kept as the hypothesis `hpres` of the theorems above.
+The theorems above keep the presentation-specific step of Lemma 7.1 as a hypothesis (`hpres`,
+`hno`). For minimal diagrams over `M(S)` it is proved in the following files, which give
+Lemma 7.1 without hypotheses: `AnnuliTheta` (no θ-annuli), `AnnuliQ` (no q-annuli),
+`AnnuliCross` (no `(θ, q)`-annuli; a θ-band and a q-band cross at most once) and `AnnuliA`
+(no a-annuli, no `(θ, a)`-annuli; a θ-band and an a-band cross at most once; maximal θ- and
+q-bands end on the contour).
 -/
 
 namespace BurnsideDehn

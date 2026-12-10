@@ -53,6 +53,25 @@ W20 = arXiv:2010.05381 §6):
   Lemma 7.1 / W20 Lemma 6.1 that follow from the generic layer: no θ-annuli (q-annuli) over M(S) or M_Ω(S) once no
   innermost one can exist, over M(S) once no θ-annulus has an inner side without cells; maximal θ- and q-bands end on
   the contour; a θ-band and a q-band cross at most once without (θ, q)-annuli.
+* `AnnuliTheta`, `AnnuliCycle`, `AnnuliQ`, `AnnuliCross1`, `AnnuliCross`, `AnnuliA`: W25 Lemma 7.1 / W20 Lemma 6.1
+  for minimal diagrams over M(S), without hypotheses: no θ-annuli (`no_tAnnulus_of_isMinimal`), no q-annuli
+  (`no_qAnnulus_of_isMinimal`), no (θ, q)-annuli (`no_crossAnnulus_of_isMinimal`), no (θ, a)-annuli
+  (`no_crossAnnulusA_of_isMinimal`), no a-annuli (`no_aAnnulus_of_isMinimal`); a θ-band and a q-band, or a θ-band and
+  an a-band, have at most one common cell (`tBand_qBand_cross_at_most_once_of_isMinimal`,
+  `tBand_aBand_cross_at_most_once_of_isMinimal`); maximal θ- and q-bands start and end on the contour
+  (`exists_maximal_tBand_of_isMinimal`, `exists_maximal_qBand_of_isMinimal`). The core steps are stated for
+  dipole-free diagrams over M(S), with hypotheses such as "no θ-annuli": `no_tAnnulus_of_dipoleFree`,
+  `no_qAnnulus_of_dipoleFree`, `no_aAnnulus_of_dipoleFree`, `no_crossBigon`, `no_crossBigonA`. Tools: cycles of cells
+  (`IsCellCycle`) with the Jordan curve theorem for them, chords (θ-bands joining two cells of a cycle) and walks along
+  bands that start on the inner side of a cycle.
+* `TrapeziumBand`, `Trapezium`, `TrapeziumBuild`: trapezia (W25 §7.3, W20 §6.3). The band lemma for cyclic
+  S-machines (W20 Lemma 6.2, `IsTBand.exists_admits`): in a dipole-free diagram over M_Ω(S), the trimmed side of a
+  θ-band whose first and last cells are (θ, q)-cells spells a θ-admissible word W, and its other side spells W·θ. A
+  trapezium (`Trapezium`) is given by its decomposition into θ-bands, with height, history, base, and trimmed bottom
+  and top. W25 Lemma 7.2 / W20 Lemma 6.4: the bands of a trapezium spell a reduced computation whose history is the
+  history of the trapezium (`Trapezium.exists_comp`, `Trapezium.exists_reducedComp`). The algebraic and area content
+  of W25 Lemma 7.3: every computation W₀ → ⋯ → W_t gives a diagram over M(S) with contour label p₁⁻¹W₀p₂W_t⁻¹, the
+  history on p₂, and at most t·max‖W_i‖ cells (`exists_diagram_of_comp`).
 
 Differences from the papers in `SDiagram`: the relators of M(S) and the hub are reduced words for the relators of
 `s-machine-emulation-lean` (the same relation sets, `mk_image_mRels`, `mk_image_gRels`), but each relator ω ∈ Ω of
@@ -60,10 +79,16 @@ M_Ω(S) and G_Ω(S) is replaced by its cyclic reduction (a conjugate), so there 
 conjugation; in all four cases the groups are isomorphic, not definitionally equal; the q-bands and
 θ-bands are bands for all q-letters and all θ-letters rather than for one part `Q_i` or one rule (the same bands, see
 `IsQBand.part_eq`, `IsTBand.rule_eq`); histories and bases are not freely reduced; minimal diagrams replace reduced
-ones. Not done: the presentation-specific step of Lemma 7.1 (an innermost θ-, q- or a-annulus, or a (θ, q)-annulus,
-cannot bound a region of a minimal diagram over M(S) without the relevant edges; it is the hypothesis `hpres` of
-`no_tAnnulus_of_innermost`, `no_qAnnulus_of_innermost`, `no_tAnnulus_mPres`, and `hno` of
-`tBand_qBand_cross_at_most_once`), a-annuli, and trapezia (W25 §7.3, Lemmas 7.2 and 7.3).
+ones (Lemma 7.1 is proved for minimal diagrams; the proofs use only that they are dipole-free, connected, and without
+cells when the contour is empty); the (θ, q)- and (θ, a)-annuli of Lemma 7.1 are excluded without the papers'
+condition on the corner cells, which is stronger than the papers' statement; as in the papers, a-bands consist of
+(θ, a)-cells (`IsABand`), so the (θ, a)-annulus statement assumes this of its a-band; "a maximal θ-band and a maximal q-band (a-band) that cross have
+exactly one common cell" is stated as "any θ-band and q-band (a-band) have at most one common cell". A trapezium is defined by
+its decomposition into θ-bands, which W25 obtains from Lemma 7.1 for a diagram with the boundary of a trapezium;
+the band lemma and Lemma 7.2 assume a cyclic S-machine and a dipole-free diagram; a side of a band spells a word
+(`Spells`) when the state letters agree and the tape words are equal in F(Y); the bottom of the paper's j-th band is
+the top label of that band in the band API. Not done: analogues of Lemma 7.1 over M_Ω(S), G(S), G_Ω(S) beyond the
+generic layer of `Annuli`; trapezia defined by their boundary; that the diagram of Lemma 7.3 is a reduced trapezium.
 
 ## Plan
 

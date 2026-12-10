@@ -17,6 +17,15 @@ import BurnsideDehn.Diagram.Annulus
 import BurnsideDehn.SDiagram.Groups
 import BurnsideDehn.SDiagram.Bands
 import BurnsideDehn.SDiagram.Annuli
+import BurnsideDehn.SDiagram.AnnuliTheta
+import BurnsideDehn.SDiagram.AnnuliCycle
+import BurnsideDehn.SDiagram.AnnuliQ
+import BurnsideDehn.SDiagram.AnnuliCross1
+import BurnsideDehn.SDiagram.AnnuliCross
+import BurnsideDehn.SDiagram.AnnuliA
+import BurnsideDehn.SDiagram.TrapeziumBand
+import BurnsideDehn.SDiagram.Trapezium
+import BurnsideDehn.SDiagram.TrapeziumBuild
 
 /-!
 # Torsion Subgroups of Groups with Quadratic Dehn Function
