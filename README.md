@@ -24,7 +24,8 @@ in Lean or any other proof assistant (GitHub code and repository search, web sea
 
 Uses: `s-machine-emulation-lean` (S-machines). Used by: `dehn-embedding-lean`.
 
-Statements are meant to say at least what the paper proves; any narrowing is listed here.
+Only results proved in the paper (or in the published work it cites) are formalized here. Statements are meant to say at
+least what the paper proves; any narrowing is listed here.
 
 ## Build
 
