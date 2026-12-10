@@ -67,6 +67,8 @@ import BurnsideDehn.SDiagram.AnnuliOmegaAnnulus
 import BurnsideDehn.SDiagram.GWeight
 import BurnsideDehn.SDiagram.GWeightConvex
 import BurnsideDehn.SDiagram.ThetaAnnulusRegion
+import BurnsideDehn.SDiagram.TrapeziumRegion
+import BurnsideDehn.SDiagram.MMinimal
 import BurnsideDehn.SDiagram.ACellSelfGlue
 import BurnsideDehn.SDiagram.Lemma34
 import BurnsideDehn.SDiagram.GroupOmega

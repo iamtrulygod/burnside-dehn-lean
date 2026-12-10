@@ -120,6 +120,21 @@ W20 = arXiv:2010.05381 §6):
   (θ, a)-cells (`SDiagram.not_qDart_tAnnulus`, `SDiagram.isTACell_tAnnulus`), and neither do the cells inside it
   (`SDiagram.not_qDart_inside_tAnnulus`). A maximal q-band through such a q-edge runs from contour to contour, so it
   leaves the region in both directions and crosses the annulus twice.
+* `TrapeziumRegion`: trapezia and a-trapezia (W25 §7.3, §9.3; W20 §6.3, §8.4) as subdiagrams of a diagram
+  (`SDiagram.TrapeziumRegion`). The subdiagram is the side, without the exterior face, of a simple closed path (its
+  contour `p₁⁻¹q₁p₂q₂⁻¹`, `Diagram.Subdiagram`), with bottom and top θ-bands. Every contour edge, seen from a cell of
+  the subdiagram, lies on a side of a q-band (`p₁`, `p₂`) or on the outer side of the bottom or top θ-band (`q₁`,
+  `q₂`). Such a region without hubs and disks is q-convex (`TrapeziumRegion.isQConvex`, over `M_Ω(S)`:
+  `TrapeziumRegion.isQConvex_mΩ`). The abstract form is `SDiagram.isQConvex_of_boundary`: a q-band leaving and
+  re-entering the region would cross the bottom or the top θ-band twice. Hence W25 Lemma 9.12 with the special
+  subdiagrams drawn from any family of trapezium regions (`SDiagram.wtG_le_sum_trapezia`); over `M_Ω(S)` with the
+  papers' G-weight `min(wt/2, B)` the only parameters are which regions are special and the bound `B ≥ 0`
+  (`SDiagram.wtG_le_sum_trapezia_capGw`). `SpTrapezium` describes a whole diagram as a stack of θ-bands without
+  a-cells, so it is not used here.
+* `MMinimal`: M-minimal diagrams (W20 §8.1, W25 §9.1: conditions (MM1) and (MM2), `SDiagram.IsMMinimal`, with
+  a-bands of any length, 0 included). In an M-minimal diagram two a-cells sharing an edge are equal
+  (`IsMMinimal.eq_of_edge_mem`). The (MM1) step of W20 Lemma 8.3(2) is `IsMMinimal.false_of_aCell_inside`: if the
+  inside of a θ-annulus holds only a-cells, every a-cell there shares an edge with itself.
 * `ACellSelfGlue`: W25 Lemma 8.4 (W20 Lemma 8.2) is false for a-bands of length 0, that is, for an a-cell glued to
   itself along an a-edge. The paper's argument (the contour label of the a-cell is cyclically reduced, so the band
   has positive length) only excludes consecutive edges. Counterexample (`not_no_aBand_two_ends`, `exists_selfGlued`):
@@ -237,15 +252,19 @@ are equal in F(Y); the bottom of the paper's j-th band is the top label of that 
 false for a-bands of length 0 and is proved for a-bands of positive length (see `ACellSelfGlue`). The (θ, q)- and
 (θ, a)-statements of Lemmas 7.1 and 8.3 hold for any θ-band and any q-band (a-band) over every `IsSPres`
 presentation, including G(S), G_Ω(S), M_Ω(S) and the disk presentations, without the papers' condition on corner
-cells (`AnnuliOmegaAnnulus`). Not done: a-trapezia as subdiagrams of a diagram. The special subdiagrams of the
-G-weight (big and impeding a-trapezia) are a hypothesis of W25 Lemma 9.12, and so is their q-convexity
-(`GWeightConvex`). Big and impeding depend on the machine (bases, Move-full bases, step histories). Q-convexity of an
-a-trapezium needs the a-trapezium as the set of cells bounded by its contour `p₁⁻¹q₁p₂q₂⁻¹` in the diagram; a
-q-band entering it through `q₁` or `q₂` cannot leave and re-enter, since it would cross the bottom or the top θ-band
-twice. Of W25 Lemma 9.1 (W20 Lemma 8.3) only the absence of (θ, q)-cells in the region of a θ-annulus is done
-(`ThetaAnnulusRegion`); not done are the contour label of that region (a word over the tape alphabet of the
-special input sector, which depends on the machine) and part (2) (no θ-annuli in M-minimal diagrams, which needs
-the definition of M-minimal and Lemma 8.4 for a-bands of length 0, false as printed). Not done either: the
+cells (`AnnuliOmegaAnnulus`). Not done: which trapezium regions are special for the G-weight (big and impeding
+a-trapezia depend on the machine: bases, Move-full bases, step histories), and the derivation of a
+`TrapeziumRegion` from the papers' a-trapezia given as diagrams (the regions are described by their contour edges).
+Of W25 Lemma 9.1 (W20 Lemma 8.3) done are the absence of (θ, q)-cells in the region of a θ-annulus
+(`ThetaAnnulusRegion`) and the (MM1) step of part (2) (`MMinimal`); not done are the contour label of that region
+(a word over the tape alphabet of the special input sector, which depends on the machine) and the rest of part (2):
+the containment order on θ-annuli (a θ-annulus inside `T` bounds a smaller region, so a minimal `T` has only
+a-cells inside), the case of an empty inside (the papers find cancellable cells in `T`), and an a-cell inside `T`
+sharing an edge with itself. The papers exclude the last case by Lemma 8.4, which is false for a-bands of length 0
+(`ACellSelfGlue`). A possible route in M-minimal diagrams: the loop of such an a-cell encloses cells, since
+a-relators are cyclically reduced; a cell next to the loop is the a-cell itself (a smaller loop), another a-cell
+(against (MM2)) or a (θ, a)-cell, whose θ-band closes up into a smaller θ-annulus. This also needs the containment
+order. Not done either: the
 designs lemma W25 10.15 (Ol'shanskii's Lemma 8.2). Its source is not among the references used here, and a model
 must keep the planarity of the arcs: without it the statement fails (arcs as paths in the tree dual to the chords
 can be long with small pairwise overlaps). Also not done: the other results of W25 §9–13 marked as not formalized
