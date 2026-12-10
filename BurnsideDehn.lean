@@ -3,6 +3,13 @@ Copyright (c) 2026 iamtrulygod. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: iamtrulygod
 -/
+import BurnsideDehn.Diagram.Presentation
+import BurnsideDehn.Diagram.Basic
+import BurnsideDehn.Diagram.Constructions
+import BurnsideDehn.Diagram.VanKampen
+import BurnsideDehn.Diagram.DehnFunction
+import BurnsideDehn.Diagram.Dipole
+
 /-!
 # Torsion Subgroups of Groups with Quadratic Dehn Function
 

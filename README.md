@@ -8,8 +8,17 @@ It is not affiliated with or endorsed by the author. Main result of the paper: e
 
 ## Status
 
-Started 9 December 2026. Nothing is formalized yet. As of that date we found no formalization of this paper,
+Started 9 December 2026. As of that date we found no formalization of this paper,
 in Lean or any other proof assistant (GitHub code and repository search, web search, the Hexagon preprint server).
+
+Done (`BurnsideDehn/Diagram/`): presentations with arbitrary (possibly infinite) sets of cyclically reduced relators;
+van Kampen diagrams over them, built on openai/math's combinatorial maps, storing each cell's relator, base dart and
+orientation; van Kampen's lemma with area in both directions; the area of a word (minimal area of a diagram, equal to
+the minimal number of conjugates of relators); the Dehn function and the relations ≼ and ∼ of §1; dipoles and their
+removal, so diagrams of minimal area are dipole-free. Differences from §2.1 of the paper: diagrams have no 0-cells
+(free cancellation on the contour is carried by edges with the exterior face on both sides, as in Lyndon–Schupp
+singular disk diagrams) and may have extra closed components; "dipole-free" only excludes cancellable pairs of cells
+sharing an edge, which is weaker than "reduced" in the paper.
 
 ## Plan
 
@@ -30,6 +39,22 @@ least what the paper proves; any narrowing is listed here.
 ## Build
 
 Lean 4.37.0-rc1 and Mathlib commit `31ce06e` (see `lean-toolchain` and `lakefile.toml`): `lake build`.
+
+## Third-party code
+
+The folder `OAI/` contains 49 Lean modules of [openai/math](https://github.com/openai/math) at commit
+`3344da59991ed94f9ba711217b29c1d760badfa6` (25 November 2026), licensed under the Apache License 2.0 (the same
+licence text as `LICENSE`; openai/math has no NOTICE file). They are the modules that
+`OAI.Geometry.HyperbolicGroups.WordPicture`, `WordPictureExist`, `WordPictureLiteral` and `WordPictureArea` need,
+transitively, with the paths and module names they have under `lean/` upstream; they build as the Lean library `OAI`.
+The upstream files have no copyright header. Three of them were modified to compile with Lean 4.37.0-rc1 and say so
+in their first line; no statement was changed:
+
+* `OAI/Geometry/HyperbolicGroups/InvolutionPairs.lean`: induction case tag `h` renamed `ind`;
+* `OAI/Geometry/HyperbolicGroups/WordDisk.lean`, `OAI/Geometry/HyperbolicGroups/WordPictureExist.lean`: `Subgroup`
+  carrier written as a set-builder.
+
+All other files in `OAI/` are unmodified copies.
 
 ## Licence
 
