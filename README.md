@@ -36,6 +36,35 @@ such annuli" of `cross_at_most_once` is stronger than the paper's; the presentat
 cannot have a `Z`-free inside) is a hypothesis of `no_annulus_of_innermost`; band sides are lists of darts, and that
 they are simple paths is not proved; diagrams are only assumed dipole-free, no stronger notion of "reduced" is used.
 
+S-machine diagrams (`BurnsideDehn/SDiagram/`, on top of `s-machine-emulation-lean`; W25 = arXiv:2509.17841 §7,
+W20 = arXiv:2010.05381 §6):
+
+* `Groups`: M(S), M_Ω(S), G(S), G_Ω(S) as presentations with cyclically reduced relators (`mPres`, `mΩPres`, `gPres`,
+  `gΩPres`), and isomorphisms of their groups with the `PresentedGroup`s `MGroup`, `MGroupΩ`, `GGroup`, `GGroupΩ` of
+  `s-machine-emulation-lean` (`mEquiv`, `mΩEquiv`, `gEquiv`, `gΩEquiv`, each sending a generator to itself).
+* `Bands`: every relator has no θ-letters or exactly two, of opposite signs, and the same for q-letters over M_Ω(S);
+  a (θ, a)-relator has exactly two letters a; so every cell with a θ-edge (q-edge) is a band cell; q-, θ- and
+  a-bands and annuli; all θ-edges of a θ-band belong to one rule, all q-edges of a q-band to one part, all a-edges of an
+  a-band carry the same letter; the bottom and top arcs of a band cell from the splitting of its relator at its two
+  band letters; the history of a q-band (one letter per cell, the same on both sides), the base of a θ-band (one letter
+  per (θ, q)-cell, the same on both sides), the tape word of a side, unchanged across (θ, a)-cells.
+* `Annuli`: minimal diagrams (least area for the contour label): they exist for every word equal to 1, have no
+  dipoles, and are connected when the contour is nonempty (other components can be discarded); the steps of W25
+  Lemma 7.1 / W20 Lemma 6.1 that follow from the generic layer: no θ-annuli (q-annuli) over M(S) or M_Ω(S) once no
+  innermost one can exist, over M(S) once no θ-annulus has an inner side without cells; maximal θ- and q-bands end on
+  the contour; a θ-band and a q-band cross at most once without (θ, q)-annuli.
+
+Differences from the papers in `SDiagram`: the relators of M(S) and the hub are reduced words for the relators of
+`s-machine-emulation-lean` (the same relation sets, `mk_image_mRels`, `mk_image_gRels`), but each relator ω ∈ Ω of
+M_Ω(S) and G_Ω(S) is replaced by its cyclic reduction (a conjugate), so there the relation sets agree only up to
+conjugation; in all four cases the groups are isomorphic, not definitionally equal; the q-bands and
+θ-bands are bands for all q-letters and all θ-letters rather than for one part `Q_i` or one rule (the same bands, see
+`IsQBand.part_eq`, `IsTBand.rule_eq`); histories and bases are not freely reduced; minimal diagrams replace reduced
+ones. Not done: the presentation-specific step of Lemma 7.1 (an innermost θ-, q- or a-annulus, or a (θ, q)-annulus,
+cannot bound a region of a minimal diagram over M(S) without the relevant edges; it is the hypothesis `hpres` of
+`no_tAnnulus_of_innermost`, `no_qAnnulus_of_innermost`, `no_tAnnulus_mPres`, and `hno` of
+`tBand_qBand_cross_at_most_once`), a-annuli, and trapezia (W25 §7.3, Lemmas 7.2 and 7.3).
+
 ## Plan
 
 1. Van Kampen diagrams over a presentation as planar maps, with the lemma "diagram ↔ product of conjugates", and
@@ -54,7 +83,8 @@ least what the paper proves; any narrowing is listed here.
 
 ## Build
 
-Lean 4.37.0-rc1 and Mathlib commit `31ce06e` (see `lean-toolchain` and `lakefile.toml`): `lake build`.
+Lean 4.37.0-rc1 and Mathlib commit `31ce06e` (see `lean-toolchain` and `lakefile.toml`), and
+[`s-machine-emulation-lean`](https://github.com/iamtrulygod/s-machine-emulation-lean): `lake build`.
 
 ## Third-party code
 

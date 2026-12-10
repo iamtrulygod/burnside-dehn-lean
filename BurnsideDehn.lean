@@ -14,6 +14,9 @@ import BurnsideDehn.Diagram.Subdiagram
 import BurnsideDehn.Diagram.Paste
 import BurnsideDehn.Diagram.Band
 import BurnsideDehn.Diagram.Annulus
+import BurnsideDehn.SDiagram.Groups
+import BurnsideDehn.SDiagram.Bands
+import BurnsideDehn.SDiagram.Annuli
 
 /-!
 # Torsion Subgroups of Groups with Quadratic Dehn Function
