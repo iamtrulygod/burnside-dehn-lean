@@ -75,6 +75,12 @@ import BurnsideDehn.SDiagram.ThetaAnnulusMMinimal
 import BurnsideDehn.SDiagram.ACellSelfGlue
 import BurnsideDehn.SDiagram.Lemma34
 import BurnsideDehn.SDiagram.GroupOmega
+import BurnsideDehn.SDiagram.CellCount
+import BurnsideDehn.SDiagram.Signature
+import BurnsideDehn.SDiagram.SignatureSubdiagram
+import BurnsideDehn.SDiagram.DiminishedAnnulus
+import BurnsideDehn.SDiagram.TightBase
+import BurnsideDehn.SDiagram.Comb
 import BurnsideDehn.InitialEmbedding
 
 /-!

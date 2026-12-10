@@ -177,6 +177,60 @@ W20 = arXiv:2010.05381 §6):
   rels₁ ⊆ F(Y) whose elements are trivial in G(S), the identity on the generators gives G(S) ≅ G_Ω(S)
   (`lemma_11_2`, `gΩGroupEquiv`, `lemma_11_2_gPres`, and `lemma_11_2_gΩDisk` for the disk presentation). That the
   relators hold in G(M) (W20 Lemma 11.1, W25 Lemma 12.1) is specific to the papers' machines and is a hypothesis.
+* `CellCount`: the number of cells of a diagram whose relator satisfies a predicate (`Diagram.cellCount`),
+  followed through dipole removal (`IsDipole.exists_remove`, the construction of `exists_area_add_two` with its
+  cells recorded; `exists_dipoleFree_le`: every diagram can be made dipole-free without raising any count or the
+  area) and through cut-and-paste (`exists_paste_cellCount`: `count(D') + count(Γ) = count(D) + count(E)` for
+  every kind of cell).
+* `Signature`: W25 §10.1 / W20 §9.1. The signature `s(Δ)` (numbers of disks, (θ, t)-cells, (θ, q)-cells and
+  a-cells in `ℕ ×ₗ ℕ ×ₗ ℕ ×ₗ ℕ`, `SDiagram.sig`), the 2- and 1-signatures, diminished, D-minimal and minimal
+  diagrams and (M3) (`IsDiminished`, `IsDMinimal`, `IsM3`, `IsMinimal`). Which relators are disks (a set `Dk`)
+  and which parts are `t`-letters (a set `tP`) are machine-specific parameters. Every word equal to `1` labels
+  a diminished diagram (`exists_isDiminished`, the first step of W25 Lemmas 10.1 and 10.9, which the papers
+  get from a grading and the strengthened van Kampen lemma; here from the well-foundedness of the lexicographic
+  order and `exists_dipoleFree_le`), also one of least area among them (`exists_isDiminished_area_min`); a
+  diminished diagram has least signature among all diagrams with its label (`IsDiminished.sig_le`), is
+  D-minimal and satisfies (M3); a minimal diagram is M-minimal. **Cut and paste**: the subdiagram on one side of
+  a simple closed path of a diminished (D-minimal, (M3)) diagram has least signature (number of disks,
+  2-signature) among all diagrams with its contour label (`IsDiminished.sig_subdiagram_le`,
+  `IsDMinimal.sig₁_subdiagram_le`, `IsM3.sig₂_subdiagram_le`), and a diminished diagram of least area has no
+  such subdiagram whose label bounds a diagram of no larger signature and smaller area
+  (`IsDiminished.false_of_paste_area`). `SignatureSubdiagram`: a dipole of such a subdiagram is a dipole of the
+  diagram (`Diagram.dipoleFree_subdiagram`), so the subdiagram of a diminished (D-minimal, (M3)) diagram is
+  diminished (D-minimal, (M3)) (`IsDiminished.subdiagram`, `IsDMinimal.subdiagram`, `IsM3.subdiagram`), as the
+  papers note. **W25 Lemma 10.2 (W20 Lemma 9.2), general part**
+  (`IsDiminished.false_of_two_aCells`, `IsDiminished.m2`): a diminished diagram satisfies (M2) given, for an
+  a-band joining two distinct a-cells, a simple closed path around them whose label bounds a diagram `Γ₀` with
+  no disks, no (θ, q)-cells and at most one a-cell. Building `Γ₀` is machine-specific in the papers (every rule
+  of the band's history has the whole special-sector alphabet in its domain, so `u H v H⁻¹` reduces to `uv`
+  by (θ, a)-cells, and `uv` is trivial in `B(A, n)`), so `Γ₀` is a hypothesis. With it, a diminished diagram
+  satisfying (M1) is minimal (`IsDiminished.isMinimal_of_m1`, the remark after Lemma 10.2).
+* `DiminishedAnnulus`: **W25 Lemma 10.1 (W20 Lemma 9.1), general part** (`lemma_10_1`,
+  `IsDiminished.false_of_tAnnulusRegion`): over a presentation with relators in `M_Ω(S)` whose a-relators
+  are not disk relators, a word is equal to `1` iff it labels a diminished diagram without θ-annuli, given two
+  inputs: the region of an innermost θ-annulus (annulus and inside) is the side of a simple closed path
+  (`TAnnulusRegion`; geometric, taken for granted in the papers and not derived here), and its contour label
+  labels a diagram with at most one cell, an a-cell (machine-specific: by the specific part of Lemma 9.1(1)
+  the label is a word over the special input sector's alphabet trivial in `B(A, n)`). The proof works with a
+  diminished diagram of least area instead of counting θ-annuli; it uses that the inside of an innermost
+  θ-annulus is nonempty and consists of a-cells.
+* `TightBase`: revolving and tight bases (W20 §5, §8.5; W25 §9.6) over any finite alphabet `α`, with
+  `K₀ = |α| + 1`: every word longer than `|α|` has a tight prefix of length at most `K₀` without tight proper
+  prefix (`exists_tight_prefix`), and a word without tight proper prefix has length at most `K₀`
+  (`length_le_of_not_tight_proper_prefix`). **Printed statement false**: "any tight base has length at most
+  `K₀`" fails for words, since `u` in `u x v x` may repeat letters (`not_forall_tight_length_le`, `aⁿ b b`
+  over `Bool`); whether such words occur as bases of θ-bands depends on the machine. The use in W25 §9.7
+  (the basic width of a tight comb is at most `K₀`) holds for combs satisfying (C2'): no base has a tight
+  proper prefix (`NoProperTight.length_le`); (C1) and (C2') imply (C1) and (C2) (`tightComb_of_noProper`),
+  and the proof of W20 Lemma 8.9 / W25 Lemma 9.21 produces (C2').
+* `Comb`: combs, handles and subcombs as subdiagrams, in the style of `TrapeziumRegion` (W20 §8.5, W25 §9.6):
+  `CombRegion` (the side of a simple closed path with a handle, a q-band whose end q-edges and whose side
+  `bot` lie on the contour of the region, every maximal θ-band of the region (`IsMaxTBandIn`) ending at an edge
+  of `bot(Q)`), height, `BasicWidthLE`, bases read toward the handle, tight combs (`CombRegion.IsTight`, (C1)
+  and (C2)) and strongly tight combs ((C1) and (C2'), `IsStronglyTight`; their bases have length at most
+  `2(N + 1) + 1`, `IsStronglyTight.length_le`), subcombs (`IsSubcomb`: the handle is a maximal q-band of the
+  diagram and the contour of the comb lies on `bot(Q)` and on the contour of the diagram) and derivative
+  subcombs (`IsDerivative`). M-minimality is a property of the ambient diagram.
 * `InitialEmbedding` (outside `SDiagram`): W25 Lemmas 13.1, 13.3 and 13.5, the initial embedding x ↦ x_{x,0}⋯x_{x,M−1}
   of G = ⟨X | R⟩ into G̃ = ⟨X̃ | R̃⟩: injective for M ≥ 1 (`embed_injective`), |φ(g)|_X̃ = M|g|_X
   (`wordLength_embed`, `wordLength_embed_inv_mul`), and G̃₁ ≅ G̃₂ for R₂ ⊆ R₁ presenting the same group (`tildeEquiv`).
@@ -287,8 +341,20 @@ cyclically reduced relators and (MM2) for a-bands of length 0); not done is the 
 over the tape alphabet of the special input sector, which depends on the machine). Not done either: the
 designs lemma W25 10.15: Ol'shanskii, J. Comb. Algebra 2 (2018), arXiv:1710.00550, §8 (Theorem 8.2, cited in W25
 as Lemma 8.2, with Definition 8.1 and Lemma 8.3). A model must keep the planarity of the arcs: without it the
-statement fails (arcs as paths in the tree dual to the chords can be long with small pairwise overlaps). Also not done: the other results of W25 §9–13 marked as not formalized
-in `notes/CITED.md` (among them 9.20, 9.21, 10.1, 10.2, 10.9).
+statement fails (arcs as paths in the tree dual to the chords can be long with small pairwise overlaps). Of W25 Lemmas 9.20 and 9.21 (W20 Lemmas 8.8, 8.9) done are the definitions (`Comb`) and the
+word combinatorics of tight bases (`TightBase`); not done are the inequalities of Lemma 9.20 (weight, height,
+basic width and a-lengths of a comb; they need the a-cell perimeter count `Σ|∂π| ≤ bh + α`, whose
+machine-specific input is that a (θ, q)-cell has at most one a-edge of the special input sector, and the
+comparison of consecutive θ-bands of a comb) and the diagrammatic part of Lemma 9.21 (a weight-minimal
+subdiagram cut off by a maximal q-band); the derivation of a `CombRegion` from a q-band of a diagram (that a
+maximal q-band divides a diagram into two parts) is not done either. Of W25 Lemmas 10.1, 10.2 and 10.9 (W20
+Lemmas 9.1, 9.2, 9.9) done are the general parts listed above (`Signature`, `DiminishedAnnulus`); not done:
+the geometric inputs (that the region of an innermost θ-annulus, and the subdiagram formed by two a-cells and
+an a-band, are bounded by simple closed paths), that subdiagrams of minimal and M-minimal diagrams
+satisfy (M1) and (M2), and the (M1) step of Lemma 10.9 (the transposition of an
+a-cell and a θ-band, which also uses the machine-specific Lemmas 10.6 and 10.7 to exclude disks), so Lemma
+10.9 is reduced to (M1) for a diminished diagram (`IsDiminished.isMinimal_of_m1`). Also not done: the other
+results of W25 §9–13 marked as not formalized in `notes/CITED.md`.
 
 ## Plan
 
