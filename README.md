@@ -112,6 +112,22 @@ W20 = arXiv:2010.05381 §6):
   read off the contour (`TrapeziumBoundary.exists_decomp`, `IsTrapezium.exists_decomp`); hence W25 Lemma 7.2 /
   W20 Lemma 6.4 for trapezia (`TrapeziumBoundary.lemma72`, `IsTrapezium.lemma72`; `lemma72_of_isMinimal` is the
   special case of minimal diagrams).
+* `Diagram/Mixture`, `SDiagram/Length`, `SDiagram/LengthBands`, `SDiagram/Mixture`: lengths and mixtures (W25 §8.1
+  and §8.3, W20 §7.1 and §7.3). The length of a word depends on a parameter δ: θ- and q-letters have length 1,
+  a-letters length δ, (θ, a)-syllables length 1, and a word's length is the least length of a decomposition into
+  letters and syllables (attained, `isLeast_mlen`); a path's length is that of its label. W25 Lemma 8.1 (a)–(d) (W20
+  Lemma 7.1; Lemma 6.2 of Ol'shanskii–Sapir, Conjugacy problem in groups with quadratic Dehn function):
+  `max_le_mlen`, `IsQBand.mlen_botLabel`, `mlen_append_le`, `mlen_add_mlen_sub_le`, `IsTBand.card_cells_bot`.
+  Necklaces are lists of white and black beads up to rotation, with the sets `P_j` and the `J`-mixture; W25 Lemma 8.5
+  (1)–(4) (W20 Lemma 7.3; Lemma 6.1 of Ol'shanskii–Sapir, J. Topology 5 (2012)): `mixture_le`,
+  `mixture_remove_white`, `mixture_remove_black`, `mixture_remove_black_middle`. The mixture μ(Δ) of a diagram puts a
+  white bead on each θ-edge and a black bead on each q-edge of the contour; it does not depend on where the contour
+  starts or on its direction. Differences: δ is only assumed ≥ 0 (no smallness is used); (b) and the lower bound of
+  (d) assume every αᵢ, ωᵢ of a rule has length ≤ 1, which the normalization of W25 Lemma 2.1 provides
+  (`shortRules_of_isNormalized`); the cell-type hypotheses of (b) and (d) are proved over M(S), M_Ω(S), G(S) and
+  G_Ω(S); (d) also holds in the sharper form l_a − l_b ≤ m ≤ l_a + l_b; the strict inequality of Lemma 8.5 (2) needs
+  J ≥ 1; in (4) the bead v₂ lies on the arc from v₁ to v₃, as the paper's y₁, y₂ presuppose; removals are stated
+  with the removed bead first (necklaces are lists up to rotation).
 
 Differences from the papers in `SDiagram`: the relators of M(S) and the hub are reduced words for the relators of
 `s-machine-emulation-lean` (the same relation sets, `mk_image_mRels`, `mk_image_gRels`), but each relator ω ∈ Ω of
