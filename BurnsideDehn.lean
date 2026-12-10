@@ -23,6 +23,8 @@ import BurnsideDehn.SDiagram.AnnuliQ
 import BurnsideDehn.SDiagram.AnnuliCross1
 import BurnsideDehn.SDiagram.AnnuliCross
 import BurnsideDehn.SDiagram.AnnuliA
+import BurnsideDehn.SDiagram.AnnuliClosed
+import BurnsideDehn.SDiagram.AnnuliReduced
 import BurnsideDehn.SDiagram.TrapeziumBand
 import BurnsideDehn.SDiagram.Trapezium
 import BurnsideDehn.SDiagram.TrapeziumBuild

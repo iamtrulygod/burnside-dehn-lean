@@ -9,7 +9,7 @@ import BurnsideDehn.SDiagram.TrapeziumDecompCorridor
 /-!
 # Consecutive θ-bands of a trapezium glue
 
-For a minimal diagram with the contour of a trapezium, consecutive maximal θ-bands `T_j` and
+For a dipole-free diagram with the contour of a trapezium, consecutive maximal θ-bands `T_j` and
 `T_{j+1}` glue: every word spelled by the trimmed bottom of `T_j` is spelled by the trimmed top of
 `T_{j+1}` (`TrapeziumBoundary.tbandGlue`). The corridor between the two bands is a cycle of faces
 whose inside contains no cell (every cell lies on a maximal θ-band), so its darts are paired among
@@ -168,7 +168,7 @@ end CBand
 
 /-! ### No `q`-edge has both darts on one θ-band -/
 
-theorem tband_no_q_pair (hD : D.IsMinimal) {m : ℕ} {cell : Fin m → D.Cell}
+theorem tband_no_q_pair (hD : D.DipoleFree) {m : ℕ} {cell : Fin m → D.Cell}
     {y : Fin (m + 1) → D.Dart} (hT : IsTBand D m cell y) {a b : Fin m} {x : D.Dart}
     (hx : x ∈ D.cellDarts (cell a)) (hex : D.pairing.edge x ∈ D.cellDarts (cell b))
     (hq : D.IsZDart (qLetters S) x) : False := by
@@ -188,7 +188,7 @@ theorem tband_no_q_pair (hD : D.IsMinimal) {m : ℕ} {cell : Fin m → D.Cell}
         exact absurd h (D.pairing.edge_ne x)
       · exact h.symm
     subst hy'e
-    apply no_qAnnulus_of_isMinimal hD 1 (fun _ => cell a) (fun _ => D.pairing.edge x)
+    apply no_qAnnulus_of_dipoleFree' hD 1 (fun _ => cell a) (fun _ => D.pairing.edge x)
     refine ⟨⟨fun _ => hq', fun _ => hy', fun i j _ => ?_⟩, by omega, rfl⟩
     exact Fin.ext (by have := i.isLt; have := j.isLt; omega)
   · obtain ⟨y0, hy0⟩ := hcb.exists_step_left hex hq'
@@ -207,7 +207,7 @@ theorem tband_no_q_pair (hD : D.IsMinimal) {m : ℕ} {cell : Fin m → D.Cell}
         · exact absurd (hT.injective h) (Ne.symm hab)
         · exact absurd (hT.injective h) hab
         · rfl
-    exact hab (tBand_qBand_cross_at_most_once_of_isMinimal hD hT hQ (i := b) (j := 0)
+    exact hab (tBand_qBand_cross_at_most_once_of_dipoleFree hD hT hQ (i := b) (j := 0)
       (i' := a) (j' := 1) rfl rfl).symm
 
 namespace TrapeziumBoundary
@@ -216,7 +216,7 @@ variable {B : TrapeziumBoundary S D}
 
 /-! ### The `q`-darts on the end cells of a θ-band -/
 
-lemma qfree_first_bot (hD : D.IsMinimal) (j : Fin B.m₃) {x : D.Dart}
+lemma qfree_first_bot (hD : D.DipoleFree) (j : Fin B.m₃) {x : D.Dart}
     (hx : x ∈ sideArc D (B.tband hD j).cell (B.tband hD j).y false 0)
     (hq : D.IsZDart (qLetters S) x) : x = B.y₁ (B.sigma hD j).succ := by
   have hs := (B.tband hD j).band.step 0
@@ -227,7 +227,7 @@ lemma qfree_first_bot (hD : D.IsMinimal) (j : Fin B.m₃) {x : D.Dart}
   exact qfree_aux hn hs.mem hs.mem' hs.ne (B.tband_left_top hD j)
     ((B.band₁.step _).only x hmem hq).symm hx
 
-lemma qfree_first_top (hD : D.IsMinimal) (j : Fin B.m₃) {x : D.Dart}
+lemma qfree_first_top (hD : D.DipoleFree) (j : Fin B.m₃) {x : D.Dart}
     (hx : x ∈ sideArc D (B.tband hD j).cell (B.tband hD j).y true 0)
     (hq : D.IsZDart (qLetters S) x) : x = D.pairing.edge (B.y₁ (B.sigma hD j).castSucc) := by
   have hs := (B.tband hD j).band.step 0
@@ -238,7 +238,7 @@ lemma qfree_first_top (hD : D.IsMinimal) (j : Fin B.m₃) {x : D.Dart}
   exact qfree_aux hn hs.mem' hs.mem hs.ne.symm (B.tband_left_bot hD j)
     ((B.band₁.step _).only x hmem hq) hx
 
-lemma qfree_last_bot (hD : D.IsMinimal) (j : Fin B.m₃) {x : D.Dart}
+lemma qfree_last_bot (hD : D.DipoleFree) (j : Fin B.m₃) {x : D.Dart}
     (hx : x ∈ sideArc D (B.tband hD j).cell (B.tband hD j).y false (Fin.last _))
     (hq : D.IsZDart (qLetters S) x) : x = B.y₃ j.succ := by
   have hs := (B.tband hD j).band.step (Fin.last _)
@@ -249,7 +249,7 @@ lemma qfree_last_bot (hD : D.IsMinimal) (j : Fin B.m₃) {x : D.Dart}
   exact qfree_aux hn hs.mem hs.mem' hs.ne (B.tband_right_top hD j)
     ((B.band₃.step _).only x hmem hq).symm hx
 
-lemma qfree_last_top (hD : D.IsMinimal) (j : Fin B.m₃) {x : D.Dart}
+lemma qfree_last_top (hD : D.DipoleFree) (j : Fin B.m₃) {x : D.Dart}
     (hx : x ∈ sideArc D (B.tband hD j).cell (B.tband hD j).y true (Fin.last _))
     (hq : D.IsZDart (qLetters S) x) : x = D.pairing.edge (B.y₃ j.castSucc) := by
   have hs := (B.tband hD j).band.step (Fin.last _)
@@ -262,7 +262,7 @@ lemma qfree_last_top (hD : D.IsMinimal) (j : Fin B.m₃) {x : D.Dart}
 
 /-! ### The trimmed sides of a θ-band, cut at the corners -/
 
-theorem trimQ_botLabel_cut (hD : D.IsMinimal) (j : Fin B.m₃) (hL : 0 < (B.tband hD j).len) :
+theorem trimQ_botLabel_cut (hD : D.DipoleFree) (j : Fin B.m₃) (hL : 0 < (B.tband hD j).len) :
     trimQ S (B.tband hD j).band.botLabel = D.label (B.y₁ (B.sigma hD j).succ) ::
       ((List.ofFn (segArc D (B.tband hD j).cell (B.tband hD j).y (B.y₁ (B.sigma hD j).succ)
         (B.y₃ j.succ))).flatten.map D.label ++ [D.label (B.y₃ j.succ)]) := by
@@ -286,7 +286,7 @@ theorem trimQ_botLabel_cut (hD : D.IsMinimal) (j : Fin B.m₃) (hL : 0 < (B.tban
   · exact B.band₁.isZ _
   · exact B.band₃.isZ _
 
-theorem trimQ_topLabel_cut (hD : D.IsMinimal) (j : Fin B.m₃) (hL : 0 < (B.tband hD j).len) :
+theorem trimQ_topLabel_cut (hD : D.DipoleFree) (j : Fin B.m₃) (hL : 0 < (B.tband hD j).len) :
     trimQ S (B.tband hD j).band.topLabel = D.label (B.y₁ (B.sigma hD j).castSucc) ::
       (FreeGroup.invRev ((List.ofFn (segArc D (fun i => (B.tband hD j).cell i.rev)
         (fun i => D.pairing.edge ((B.tband hD j).y i.rev))

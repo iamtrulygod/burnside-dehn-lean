@@ -9,7 +9,7 @@ import BurnsideDehn.SDiagram.TrapeziumDecompBands
 /-!
 # The θ-bands of a trapezium are stacked in order
 
-In a minimal trapezium the `j`-th θ-band (the band ending on the top of the `j`-th cell of the
+In a trapezium the `j`-th θ-band (the band ending on the top of the `j`-th cell of the
 right side `Q₂`) starts on the bottom of the `j`-th cell of the left side `Q₁`
 (`TrapeziumBoundary.sigma_val`), and both sides have the same number of cells
 (`TrapeziumBoundary.m₁_eq_m₃`).
@@ -59,20 +59,20 @@ namespace TrapeziumBoundary
 
 variable {B : TrapeziumBoundary S D}
 
-lemma tband_cell_last (hD : D.IsMinimal) (j : Fin B.m₃) :
+lemma tband_cell_last (hD : D.DipoleFree) (j : Fin B.m₃) :
     (B.tband hD j).cell (Fin.last _) = B.cell₃ j := by
   have h := (B.tband hD j).y_mem (Fin.last _)
   rw [Fin.succ_last, tband_last] at h
   exact D.cell_eq_of_mem _ _ _ h (B.rightT_mem_cell j)
 
-lemma tband_cell_zero (hD : D.IsMinimal) (j : Fin B.m₃) :
+lemma tband_cell_zero (hD : D.DipoleFree) (j : Fin B.m₃) :
     (B.tband hD j).cell 0 = B.cell₁ (B.sigma hD j) := by
   have h := (B.tband hD j).edge_y_mem 0
   rw [Fin.castSucc_zero, tband_start, D.pairing.edge_edge] at h
   exact D.cell_eq_of_mem _ _ _ h (B.leftT_mem_cell _)
 
 /-- **The θ-bands are stacked in order.** -/
-theorem sigma_lt_iff (hD : D.IsMinimal) {j j' : Fin B.m₃} (hne : j' ≠ j) :
+theorem sigma_lt_iff (hD : D.DipoleFree) {j j' : Fin B.m₃} (hne : j' ≠ j) :
     j' < j ↔ B.sigma hD j' < B.sigma hD j := by
   have hσ : B.sigma hD j' ≠ B.sigma hD j := fun h => hne (B.sigma_injective hD h)
   have hC := (B.tband hD j).band.faceCycle (B.tband hD j).start (B.tband hD j).stop
@@ -158,7 +158,7 @@ theorem sigma_lt_iff (hD : D.IsMinimal) {j j' : Fin B.m₃} (hne : j' ≠ j) :
     exact Bool.false_ne_true (key true false (hLpos h) (hRneg h'')).symm
 
 /-- **The `j`-th θ-band starts on the `j`-th cell of `Q₁`.** -/
-theorem sigma_val (hD : D.IsMinimal) (j : Fin B.m₃) : (B.sigma hD j).val = j.val := by
+theorem sigma_val (hD : D.DipoleFree) (j : Fin B.m₃) : (B.sigma hD j).val = j.val := by
   have hmono : ∀ a b : Fin B.m₃, a < b → B.sigma hD a < B.sigma hD b :=
     fun a b h => (sigma_lt_iff hD (ne_of_lt h)).mp h
   have h1 := Fin.val_le_of_strictMono' _ hmono j
@@ -176,8 +176,8 @@ theorem sigma_val (hD : D.IsMinimal) (j : Fin B.m₃) : (B.sigma hD j).val = j.v
   rw [h3] at h2
   omega
 
-/-- The two sides of a minimal trapezium have the same number of cells. -/
-theorem m₁_eq_m₃ (hD : D.IsMinimal) : B.m₁ = B.m₃ := by
+/-- The two sides of a trapezium have the same number of cells. -/
+theorem m₁_eq_m₃ (hD : D.DipoleFree) : B.m₁ = B.m₃ := by
   apply le_antisymm
   · by_contra h
     push Not at h
@@ -190,7 +190,7 @@ theorem m₁_eq_m₃ (hD : D.IsMinimal) : B.m₁ = B.m₃ := by
     have := sigma_val (B := B) hD ⟨B.m₁, h⟩
     exact absurd (B.sigma hD ⟨B.m₁, h⟩).isLt (by simp at this; omega)
 
-lemma sigma_eq (hD : D.IsMinimal) (j : Fin B.m₃) :
+lemma sigma_eq (hD : D.DipoleFree) (j : Fin B.m₃) :
     B.sigma hD j = ⟨j.val, (m₁_eq_m₃ hD).symm ▸ j.isLt⟩ :=
   Fin.ext (sigma_val hD j)
 

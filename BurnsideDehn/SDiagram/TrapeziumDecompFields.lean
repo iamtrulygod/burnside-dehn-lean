@@ -9,7 +9,7 @@ import BurnsideDehn.SDiagram.TrapeziumDecompCycle
 /-!
 # The θ-bands of a trapezium form a decomposition, up to gluing
 
-For a minimal diagram with the contour of a trapezium (`TrapeziumBoundary`), the maximal θ-bands
+For a dipole-free diagram with the contour of a trapezium (`TrapeziumBoundary`), the maximal θ-bands
 `T_0, …, T_n` running from the left side to the right side (`TrapeziumBoundary.tband`) have all
 the properties of a decomposition into θ-bands (`TrapeziumBoundary.Decomp`) except possibly the
 gluing condition:
@@ -105,7 +105,7 @@ variable {B : TrapeziumBoundary S D}
 /-! ### The corners -/
 
 /-- The second `θ`-edge of `T_j` lies on the top of the `j`-th cell of the left side. -/
-lemma tband_y_one_mem (hD : D.IsMinimal) (j : Fin B.m₃) :
+lemma tband_y_one_mem (hD : D.DipoleFree) (j : Fin B.m₃) :
     (B.tband hD j).y (Fin.succ 0) ∈ sideArc D B.cell₁ B.y₁ true (B.sigma hD j) := by
   have hmem := (B.tband hD j).y_mem 0
   rw [tband_cell_zero] at hmem
@@ -124,7 +124,7 @@ lemma tband_y_one_mem (hD : D.IsMinimal) (j : Fin B.m₃) :
 
 /-- The `θ`-edge of the last cell of `T_j` on its bottom lies on the bottom of the `j`-th cell of
 the right side. -/
-lemma tband_edge_last_mem (hD : D.IsMinimal) (j : Fin B.m₃) :
+lemma tband_edge_last_mem (hD : D.DipoleFree) (j : Fin B.m₃) :
     D.pairing.edge ((B.tband hD j).y (Fin.last _).castSucc) ∈
       sideArc D B.cell₃ B.y₃ false j := by
   have hmem := (B.tband hD j).edge_y_mem (Fin.last _)
@@ -143,7 +143,7 @@ lemma tband_edge_last_mem (hD : D.IsMinimal) (j : Fin B.m₃) :
     rw [Fin.succ_last, tband_last] at hne
     exact hne e
 
-lemma tband_left_bot (hD : D.IsMinimal) (j : Fin B.m₃) :
+lemma tband_left_bot (hD : D.DipoleFree) (j : Fin B.m₃) :
     B.y₁ (B.sigma hD j).succ ∈ arc (D.cellDarts ((B.tband hD j).cell 0))
       (D.pairing.edge ((B.tband hD j).y (Fin.castSucc 0))) ((B.tband hD j).y (Fin.succ 0)) := by
   have hT := B.tband_y_one_mem hD j
@@ -153,7 +153,7 @@ lemma tband_left_bot (hD : D.IsMinimal) (j : Fin B.m₃) :
   exact (mem_arc_of_mem_arcs hn hs.mem hs.mem' hs.ne (by simpa using B.leftT_mem _)
     (by simpa using hT)).1
 
-lemma tband_left_top (hD : D.IsMinimal) (j : Fin B.m₃) :
+lemma tband_left_top (hD : D.DipoleFree) (j : Fin B.m₃) :
     D.pairing.edge (B.y₁ (B.sigma hD j).castSucc) ∈ arc (D.cellDarts ((B.tband hD j).cell 0))
       ((B.tband hD j).y (Fin.succ 0)) (D.pairing.edge ((B.tband hD j).y (Fin.castSucc 0))) := by
   have hT := B.tband_y_one_mem hD j
@@ -163,7 +163,7 @@ lemma tband_left_top (hD : D.IsMinimal) (j : Fin B.m₃) :
   exact (mem_arc_of_mem_arcs hn hs.mem hs.mem' hs.ne (by simpa using B.leftT_mem _)
     (by simpa using hT)).2
 
-lemma tband_right_bot (hD : D.IsMinimal) (j : Fin B.m₃) :
+lemma tband_right_bot (hD : D.DipoleFree) (j : Fin B.m₃) :
     B.y₃ j.succ ∈ arc (D.cellDarts ((B.tband hD j).cell (Fin.last _)))
       (D.pairing.edge ((B.tband hD j).y (Fin.last _).castSucc))
       ((B.tband hD j).y (Fin.last _).succ) := by
@@ -174,7 +174,7 @@ lemma tband_right_bot (hD : D.IsMinimal) (j : Fin B.m₃) :
   exact (mem_arc_of_mem_arcs hn hs.mem hs.mem' hs.ne (by simpa using hT)
     (by simpa using B.rightT_mem j)).1
 
-lemma tband_right_top (hD : D.IsMinimal) (j : Fin B.m₃) :
+lemma tband_right_top (hD : D.DipoleFree) (j : Fin B.m₃) :
     D.pairing.edge (B.y₃ j.castSucc) ∈ arc (D.cellDarts ((B.tband hD j).cell (Fin.last _)))
       ((B.tband hD j).y (Fin.last _).succ)
       (D.pairing.edge ((B.tband hD j).y (Fin.last _).castSucc)) := by
@@ -185,11 +185,11 @@ lemma tband_right_top (hD : D.IsMinimal) (j : Fin B.m₃) :
   exact (mem_arc_of_mem_arcs hn hs.mem hs.mem' hs.ne (by simpa using hT)
     (by simpa using B.rightT_mem j)).2
 
-lemma tband_first_tq (hD : D.IsMinimal) (j : Fin B.m₃) : IsTQCell D ((B.tband hD j).cell 0) := by
+lemma tband_first_tq (hD : D.DipoleFree) (j : Fin B.m₃) : IsTQCell D ((B.tband hD j).cell 0) := by
   rw [tband_cell_zero]
   exact isTQCell_of_isZDart_q (mRels_subset (S := S) ∅) (B.band₁.step _).mem' (B.band₁.isZ _)
 
-lemma tband_last_tq (hD : D.IsMinimal) (j : Fin B.m₃) :
+lemma tband_last_tq (hD : D.DipoleFree) (j : Fin B.m₃) :
     IsTQCell D ((B.tband hD j).cell (Fin.last _)) := by
   rw [tband_cell_last]
   exact isTQCell_of_isZDart_q (mRels_subset (S := S) ∅) (B.band₃.step _).mem' (B.band₃.isZ _)
@@ -225,7 +225,7 @@ lemma filterMap_topArc (j : Fin B.m₃) :
     rcases l with ⟨g, b⟩
     rcases g with q | a | t <;> simp [thetaOf, isT]
 
-theorem history_eq_tband (hD : D.IsMinimal) :
+theorem history_eq_tband (hD : D.DipoleFree) :
     B.history = (List.ofFn fun j : Fin B.m₃ =>
       [D.label (D.pairing.edge ((B.tband hD j).y (Fin.last _)))].filterMap
         (thetaOf S)).flatten := by
@@ -240,13 +240,13 @@ theorem history_eq_tband (hD : D.IsMinimal) :
 variable (B) in
 /-- The gluing condition between consecutive maximal θ-bands `T_j` and `T_{j+1}`: every word
 spelled by the trimmed bottom of `T_j` is spelled by the trimmed top of `T_{j+1}`. -/
-def TbandGlue (hD : D.IsMinimal) : Prop :=
+def TbandGlue (hD : D.DipoleFree) : Prop :=
   ∀ (j : ℕ) (hj : j + 1 < B.m₃) (V : SMachineEmulation.Word Q Y),
     Spells S (trimQ S (B.tband hD ⟨j, by omega⟩).band.botLabel) V →
       Spells S (trimQ S (B.tband hD ⟨j + 1, hj⟩).band.topLabel) V
 
 /-- **The θ-bands of a trapezium form a decomposition** as soon as consecutive bands glue. -/
-theorem exists_decomp_of_glue (hD : D.IsMinimal) (hglue : B.TbandGlue hD) :
+theorem exists_decomp_of_glue (hD : D.DipoleFree) (hglue : B.TbandGlue hD) :
     Nonempty B.Decomp := by
   have hm := m₃_pos (B := B) hD
   let idx : Fin (B.m₃ - 1 + 1) → Fin B.m₃ := fun j => ⟨j.val, by have := j.isLt; omega⟩

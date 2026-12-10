@@ -5,11 +5,12 @@ Authors: iamtrulygod
 -/
 import Mathlib
 import BurnsideDehn.SDiagram.TrapeziumDecompFace
+import BurnsideDehn.SDiagram.AnnuliReduced
 
 /-!
 # The θ-bands of a trapezium
 
-Let `D` be a minimal diagram over `M(S)` with the contour of a trapezium (`TrapeziumBoundary`).
+Let `D` be a dipole-free diagram over `M(S)` with the contour of a trapezium (`TrapeziumBoundary`).
 Every side of a cell of the q-bands `Q₁` (left) and `Q₂` (right) carries exactly one θ-dart:
 `leftT i` on the bottom of the `i`-th cell of `Q₁`, `rightT j` on the top of the `j`-th cell of
 `Q₂`. Their edges are the θ-darts of the contour (`TrapeziumBoundary.outside_t`).
@@ -336,13 +337,13 @@ lemma cell_eq_of_start_eq_reverse (h : T.y 0 = T'.reverse.y 0) (r : Fin (T.len +
 
 end CBand
 
-/-- **θ-bands through a θ-dart** (W25 Lemma 7.1): in a minimal diagram, a θ-dart that is not on
+/-- **θ-bands through a θ-dart** (W25 Lemma 7.1): in a dipole-free diagram, a θ-dart that is not on
 the contour, or whose edge is not on the contour, lies on a band from the contour to the
 contour. -/
-theorem exists_cband (hD : D.IsMinimal) {x : D.Dart} (hx : D.IsZDart (tLetters S) x)
+theorem exists_cband (hD : D.DipoleFree) {x : D.Dart} (hx : D.IsZDart (tLetters S) x)
     (hc : x ∉ D.outside ∨ D.pairing.edge x ∉ D.outside) :
     ∃ (T : CBand S D) (i : Fin (T.len + 2)), T.y i = x := by
-  obtain ⟨m, cell, y, i, hmax, hi, h0, hl⟩ := exists_maximal_tBand_of_isMinimal hD hx
+  obtain ⟨m, cell, y, i, hmax, hi, h0, hl⟩ := exists_maximal_tBand_of_dipoleFree hD hx
   cases m with
   | zero =>
     exfalso
@@ -358,7 +359,7 @@ theorem exists_cband (hD : D.IsMinimal) {x : D.Dart} (hx : D.IsZDart (tLetters S
 
 /-- A band from the contour to the contour whose two ends are on the same side of a q-band
 crosses it twice. -/
-theorem CBand.not_ends_sideArc (hD : D.IsMinimal) (T : CBand S D) {m : ℕ}
+theorem CBand.not_ends_sideArc (hD : D.DipoleFree) (T : CBand S D) {m : ℕ}
     {cell : Fin m → D.Cell} {y : Fin (m + 1) → D.Dart} (hQ : IsQBand D m cell y) {s : Bool}
     {a b : Fin m} (ha : D.pairing.edge (T.y 0) ∈ sideArc D cell y s a)
     (hb : T.y (Fin.last _) ∈ sideArc D cell y s b) : False := by
@@ -366,7 +367,7 @@ theorem CBand.not_ends_sideArc (hD : D.IsMinimal) (T : CBand S D) {m : ℕ}
     D.cell_eq_of_mem _ _ _ (by simpa using T.edge_y_mem 0) (hQ.mem_sideArc ha).1
   have hcb : T.cell (Fin.last _) = cell b :=
     D.cell_eq_of_mem _ _ _ (by simpa using T.y_mem (Fin.last _)) (hQ.mem_sideArc hb).1
-  have h0 := tBand_qBand_cross_at_most_once_of_isMinimal hD T.band hQ hca hcb
+  have h0 := tBand_qBand_cross_at_most_once_of_dipoleFree hD T.band hQ hca hcb
   rw [← h0, hca] at hcb
   have hab := hQ.injective hcb
   subst hab
@@ -512,7 +513,7 @@ theorem outside_t {x : D.Dart} (hx : x ∈ D.outside) (ht : D.IsZDart (tLetters 
 variable {B}
 
 /-- The θ-band ending at `rightT j`. -/
-theorem exists_tband (hD : D.IsMinimal) (j : Fin B.m₃) :
+theorem exists_tband (hD : D.DipoleFree) (j : Fin B.m₃) :
     ∃ T : CBand S D, T.y (Fin.last _) = B.rightT j := by
   obtain ⟨T, i, hi⟩ := exists_cband hD (B.rightT_isZ j)
     (Or.inl (D.not_mem_outside _ _ (B.rightT_mem_cell j)))
@@ -523,14 +524,14 @@ theorem exists_tband (hD : D.IsMinimal) (j : Fin B.m₃) :
 
 variable (B) in
 /-- The `j`-th θ-band of the trapezium: the band ending at `rightT j`. -/
-def tband (hD : D.IsMinimal) (j : Fin B.m₃) : CBand S D := (exists_tband hD j).choose
+def tband (hD : D.DipoleFree) (j : Fin B.m₃) : CBand S D := (exists_tband hD j).choose
 
-lemma tband_last (hD : D.IsMinimal) (j : Fin B.m₃) :
+lemma tband_last (hD : D.DipoleFree) (j : Fin B.m₃) :
     (B.tband hD j).y (Fin.last _) = B.rightT j :=
   (exists_tband hD j).choose_spec
 
 /-- The `j`-th θ-band starts at the edge of some `leftT i`. -/
-theorem exists_tband_start (hD : D.IsMinimal) (j : Fin B.m₃) :
+theorem exists_tband_start (hD : D.DipoleFree) (j : Fin B.m₃) :
     ∃ i, (B.tband hD j).y 0 = D.pairing.edge (B.leftT i) := by
   set T := B.tband hD j
   rcases B.outside_t T.start (T.band.isZ 0) with ⟨i, hi⟩ | ⟨j', hj'⟩
@@ -544,13 +545,13 @@ theorem exists_tband_start (hD : D.IsMinimal) (j : Fin B.m₃) :
 
 variable (B) in
 /-- The index of the cell of `Q₁` where the `j`-th θ-band starts. -/
-def sigma (hD : D.IsMinimal) (j : Fin B.m₃) : Fin B.m₁ := (exists_tband_start hD j).choose
+def sigma (hD : D.DipoleFree) (j : Fin B.m₃) : Fin B.m₁ := (exists_tband_start hD j).choose
 
-lemma tband_start (hD : D.IsMinimal) (j : Fin B.m₃) :
+lemma tband_start (hD : D.DipoleFree) (j : Fin B.m₃) :
     (B.tband hD j).y 0 = D.pairing.edge (B.leftT (B.sigma hD j)) :=
   (exists_tband_start hD j).choose_spec
 
-theorem sigma_injective (hD : D.IsMinimal) : Function.Injective (B.sigma hD) := by
+theorem sigma_injective (hD : D.DipoleFree) : Function.Injective (B.sigma hD) := by
   intro j j' h
   have h0 : (B.tband hD j).y 0 = (B.tband hD j').y 0 := by
     rw [tband_start, tband_start, h]
@@ -561,7 +562,7 @@ theorem sigma_injective (hD : D.IsMinimal) : Function.Injective (B.sigma hD) := 
 variable (B) in
 /-- A band from the contour to the contour ends at some `rightT j` or starts at the edge of some
 `rightT j`. -/
-theorem cband_ends (hD : D.IsMinimal) (T : CBand S D) :
+theorem cband_ends (hD : D.DipoleFree) (T : CBand S D) :
     (∃ j, T.y (Fin.last _) = B.rightT j) ∨ ∃ j, T.y 0 = D.pairing.edge (B.rightT j) := by
   rcases B.outside_t T.start (T.band.isZ 0) with ⟨i, hi⟩ | ⟨j, hj⟩
   · rcases B.outside_t T.stop (isZDart_edge.mpr (T.band.isZ _)) with ⟨i', hi'⟩ | ⟨j, hj⟩
@@ -574,7 +575,7 @@ theorem cband_ends (hD : D.IsMinimal) (T : CBand S D) :
     · exact Or.inl ⟨j, (D.pairing.edge.injective hj).symm⟩
   · exact Or.inr ⟨j, hj.symm⟩
 
-theorem sigma_surjective (hD : D.IsMinimal) : Function.Surjective (B.sigma hD) := by
+theorem sigma_surjective (hD : D.DipoleFree) : Function.Surjective (B.sigma hD) := by
   intro i
   obtain ⟨T, a, ha⟩ := exists_cband hD (isZDart_edge.mpr (B.leftT_isZ i))
     (Or.inr (by rw [D.pairing.edge_edge]; exact D.not_mem_outside _ _ (B.leftT_mem_cell i)))
@@ -589,7 +590,7 @@ theorem sigma_surjective (hD : D.IsMinimal) : Function.Surjective (B.sigma hD) :
   · exact absurd (ha.symm.trans hj) (B.edge_leftT_ne_edge_rightT i j)
 
 /-- **Distinct θ-bands of a trapezium have no common cell.** -/
-theorem tband_disjoint (hD : D.IsMinimal) {j j' : Fin B.m₃} {r : Fin ((B.tband hD j).len + 1)}
+theorem tband_disjoint (hD : D.DipoleFree) {j j' : Fin B.m₃} {r : Fin ((B.tband hD j).len + 1)}
     {r' : Fin ((B.tband hD j').len + 1)}
     (h : (B.tband hD j).cell r = (B.tband hD j').cell r') : j = j' := by
   have hm : (B.tband hD j').y r'.succ ∈ D.cellDarts ((B.tband hD j).cell r) := by
@@ -609,7 +610,7 @@ theorem tband_disjoint (hD : D.IsMinimal) {j j' : Fin B.m₃} {r : Fin ((B.tband
     exact B.rightT_injective h3
 
 /-- **Every cell lies on a θ-band of the trapezium.** -/
-theorem exists_tband_cell (hD : D.IsMinimal) (c : D.Cell) :
+theorem exists_tband_cell (hD : D.DipoleFree) (c : D.Cell) :
     ∃ j r, (B.tband hD j).cell r = c := by
   have hb : D.IsBandCell (tLetters S) c := isBandCell_of_twoOf (mRels_twoOf_t S (D.relator_mem c))
   obtain ⟨x, hx, -, -, -, hxZ, -⟩ := hb

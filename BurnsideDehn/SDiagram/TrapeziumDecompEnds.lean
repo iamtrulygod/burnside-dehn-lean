@@ -9,7 +9,7 @@ import BurnsideDehn.SDiagram.TrapeziumDecompOrder
 /-!
 # The bottom and the top of a trapezium
 
-In a minimal trapezium the bottom band `T_b` of the contour is a segment of the first θ-band of
+In a trapezium the bottom band `T_b` of the contour is a segment of the first θ-band of
 the trapezium, read in the same direction, and every `q`-dart on the top side of the first θ-band
 lies on that segment; so the trimmed tops have the same labels
 (`TrapeziumBoundary.trimQ_topLabel_tband_zero`). In the same way the top band `T_t` is a segment
@@ -236,7 +236,7 @@ of `T` lie on side `!s` of the cycle formed by `T` and the exterior face, if the
 contour arc on side `s` are the edges of darts on side `s` of a θ-band `T'`, and if one dart on
 side `s` of `T'` has its edge on that contour arc, then `T'` is a segment of `T`, read in the same
 direction, and the `q`-darts on side `s` of `T` lie on it. -/
-theorem segment (hD : D.IsMinimal) {s : Bool} {m' : ℕ} {cell' : Fin m' → D.Cell}
+theorem segment (hD : D.DipoleFree) {s : Bool} {m' : ℕ} {cell' : Fin m' → D.Cell}
     {y' : Fin (m' + 1) → D.Dart} (hT' : IsTBand D m' cell' y')
     (H1 : ∀ c, (∀ a, T.cell a ≠ c) → ∀ x ∈ D.cellDarts c,
       Side T.faceCycle.dualPath (!s) (Sum.inl x))
@@ -362,7 +362,7 @@ theorem segment (hD : D.IsMinimal) {s : Bool} {m' : ℕ} {cell' : Fin m' → D.C
         · exact absurd h.symm (D.pairing.edge_ne x)
         · exact h
       subst hx2
-      apply no_qAnnulus_of_isMinimal hD 1 (fun _ => T.cell a'') (fun _ => x)
+      apply no_qAnnulus_of_dipoleFree' hD 1 (fun _ => T.cell a'') (fun _ => x)
       exact ⟨⟨fun _ => hq, fun _ => hy2, fun i j _ => Subsingleton.elim i j⟩, Nat.one_pos, rfl⟩
     · -- a q-band of length two crossing `T` twice
       obtain ⟨y0, hy0⟩ := hbc.exists_step_left (y := x) hxm hq
@@ -378,7 +378,7 @@ theorem segment (hD : D.IsMinimal) {s : Bool} {m' : ℕ} {cell' : Fin m' → D.C
         · fin_cases i <;> fin_cases j <;> simp at h ⊢
           · exact haa (T.band.injective h).symm
           · exact haa (T.band.injective h)
-      have := tBand_qBand_cross_at_most_once_of_isMinimal hD T.band hQ (j := 0) (j' := 1)
+      have := tBand_qBand_cross_at_most_once_of_dipoleFree hD T.band hQ (j := 0) (j' := 1)
         (i := a') (i' := a'') (by simp) (by simp)
       exact haa this.symm
 

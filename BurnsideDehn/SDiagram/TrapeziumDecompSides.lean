@@ -9,7 +9,7 @@ import BurnsideDehn.SDiagram.TrapeziumDecompEnds
 /-!
 # The first and the last θ-band of a trapezium
 
-For a minimal trapezium (`TrapeziumBoundary`): the labels of the trimmed top of the first θ-band
+For a trapezium (`TrapeziumBoundary`): the labels of the trimmed top of the first θ-band
 and of the bottom `T_b` of the contour agree (`TrapeziumBoundary.trimQ_topLabel_tband_first`), and
 so do those of the trimmed bottom of the last θ-band and of the top `T_t` of the contour
 (`TrapeziumBoundary.trimQ_botLabel_tband_last`). Also: all cells other than those of the `j`-th
@@ -136,19 +136,19 @@ namespace TrapeziumBoundary
 
 variable {B : TrapeziumBoundary S D}
 
-lemma tband_faceArc_true (hD : D.IsMinimal) (j : Fin B.m₃) :
+lemma tband_faceArc_true (hD : D.DipoleFree) (j : Fin B.m₃) :
     faceArc D (bandFaces D (B.tband hD j).cell) (B.tband hD j).y true 0 =
       arc D.outside (D.pairing.edge (B.leftT (B.sigma hD j))) (D.pairing.edge (B.rightT j)) := by
   simp [inDart_zero, tband_start, tband_last]
 
-lemma tband_faceArc_false (hD : D.IsMinimal) (j : Fin B.m₃) :
+lemma tband_faceArc_false (hD : D.DipoleFree) (j : Fin B.m₃) :
     faceArc D (bandFaces D (B.tband hD j).cell) (B.tband hD j).y false 0 =
       arc D.outside (D.pairing.edge (B.rightT j)) (D.pairing.edge (B.leftT (B.sigma hD j))) := by
   simp [inDart_zero, tband_start, tband_last]
 
 /-- **The other θ-bands lie on one side of a θ-band**: the bands below on side `true`, the bands
 above on side `false`. -/
-theorem tband_side (hD : D.IsMinimal) {j j' : Fin B.m₃} (hne : j' ≠ j)
+theorem tband_side (hD : D.DipoleFree) {j j' : Fin B.m₃} (hne : j' ≠ j)
     (r : Fin ((B.tband hD j').len + 1)) {x : D.Dart}
     (hx : x ∈ D.cellDarts ((B.tband hD j').cell r)) :
     Side (B.tband hD j).faceCycle.dualPath (decide (j' < j)) (Sum.inl x) := by
@@ -225,7 +225,7 @@ lemma outside_q {x : D.Dart} (hx : x ∈ D.outside) (hq : D.IsZDart (qLetters S)
     exact absurd (hq' z rfl) (B.band₃.not_isZDart_of_mem_sideArc hz)
   · exact Or.inr h
 
-lemma m₃_pos (hD : D.IsMinimal) : 0 < B.m₃ := by
+lemma m₃_pos (hD : D.DipoleFree) : 0 < B.m₃ := by
   obtain ⟨q, hq⟩ := List.exists_mem_of_ne_nil _ B.bottom_ne
   obtain ⟨r, -, -, -⟩ := mem_outerTop_iff.mp (mem_of_mem_trimBy hq)
   obtain ⟨j, -, -⟩ := exists_tband_cell (B := B) hD (B.cell₂ r)
@@ -233,8 +233,8 @@ lemma m₃_pos (hD : D.IsMinimal) : 0 < B.m₃ := by
 
 /-! ### The first and the last band -/
 
-/-- The trimmed top of the first θ-band of a minimal trapezium has the label of the bottom. -/
-theorem trimQ_topLabel_tband_first (hD : D.IsMinimal) :
+/-- The trimmed top of the first θ-band of a trapezium has the label of the bottom. -/
+theorem trimQ_topLabel_tband_first (hD : D.DipoleFree) :
     trimQ S (B.tband hD ⟨0, m₃_pos hD⟩).band.topLabel = B.bottom := by
   set j₀ : Fin B.m₃ := ⟨0, m₃_pos hD⟩
   set T := B.tband hD j₀ with hT
@@ -276,8 +276,8 @@ theorem trimQ_topLabel_tband_first (hD : D.IsMinimal) :
   obtain ⟨d, hd, hy, hc, hq⟩ := T.segment hD B.band₂ H1 H2 H3
   exact T.trimQ_topLabel_eq B.band₂ d hd hy hc hq
 
-/-- The trimmed bottom of the last θ-band of a minimal trapezium has the label of the top. -/
-theorem trimQ_botLabel_tband_last (hD : D.IsMinimal) :
+/-- The trimmed bottom of the last θ-band of a trapezium has the label of the top. -/
+theorem trimQ_botLabel_tband_last (hD : D.DipoleFree) :
     trimQ S (B.tband hD ⟨B.m₃ - 1, by have := m₃_pos (B := B) hD; omega⟩).band.botLabel =
       B.top := by
   set jL : Fin B.m₃ := ⟨B.m₃ - 1, by have := m₃_pos (B := B) hD; omega⟩

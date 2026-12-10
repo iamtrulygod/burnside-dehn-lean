@@ -7,12 +7,14 @@ import Mathlib
 import BurnsideDehn.SDiagram.TrapeziumDecompGlue
 
 /-!
-# Every minimal trapezium decomposes into θ-bands
+# Every trapezium decomposes into θ-bands
 
-For a minimal diagram over `M(S)` with the contour of a trapezium (`TrapeziumBoundary`), the
-maximal θ-bands starting on the left side form a decomposition into θ-bands glued up to spelling
-(`TrapeziumBoundary.exists_decomp`), so Lemma 7.2 of W25 (Lemma 6.4 of W20) holds for minimal
-trapezia (`TrapeziumBoundary.lemma72_of_isMinimal`).
+For a dipole-free diagram over `M(S)` with the contour of a trapezium (`TrapeziumBoundary`), i.e.
+for a trapezium in the sense of `IsTrapezium`, the maximal θ-bands starting on the left side form a
+decomposition into θ-bands glued up to spelling (`TrapeziumBoundary.exists_decomp`), so Lemma 7.2 of
+W25 (Lemma 6.4 of W20) holds for every trapezium of a cyclic S-machine
+(`TrapeziumBoundary.lemma72`, `IsTrapezium.lemma72`); `TrapeziumBoundary.lemma72_of_isMinimal` is
+the special case of minimal diagrams.
 -/
 
 namespace BurnsideDehn
@@ -38,7 +40,7 @@ namespace TrapeziumBoundary
 variable {B : TrapeziumBoundary S D}
 
 /-- **Consecutive θ-bands glue.** -/
-theorem glue_step (hcyc : S.cyclic = true) (hD : D.IsMinimal) (J J' : Fin B.m₃)
+theorem glue_step (hcyc : S.cyclic = true) (hD : D.DipoleFree) (J J' : Fin B.m₃)
     (hJJ : J'.val = J.val + 1) (V : SMachineEmulation.Word Q Y)
     (hV : Spells S (trimQ S (B.tband hD J).band.botLabel) V) :
     Spells S (trimQ S (B.tband hD J').band.topLabel) V := by
@@ -252,20 +254,33 @@ theorem glue_step (hcyc : S.cyclic = true) (hD : D.IsMinimal) (J J' : Fin B.m₃
   have hbot := trimQ_botLabel_cut hD J hL0
   have htop := trimQ_topLabel_cut hD J' hL0'
   rw [← h3, ← hσ] at htop
-  refine IsTBand.spells_of_tapeRed hcyc (mRels_subset ∅) hD.dipoleFree (B.tband hD J').band
+  refine IsTBand.spells_of_tapeRed hcyc (mRels_subset ∅) hD (B.tband hD J').band
     (B.tband_first_tq hD J') (B.tband_last_tq hD J') (L := trimQ S (B.tband hD J).band.botLabel)
     (by rw [hbot]; exact hM₁) (by rw [htop]; exact hM₂) hV
 
 variable (B) in
-/-- **Consecutive maximal θ-bands of a minimal trapezium glue.** -/
-theorem tbandGlue (hcyc : S.cyclic = true) (hD : D.IsMinimal) : B.TbandGlue hD :=
+/-- **Consecutive maximal θ-bands of a trapezium glue.** -/
+theorem tbandGlue (hcyc : S.cyclic = true) (hD : D.DipoleFree) : B.TbandGlue hD :=
   fun j hj V hV => glue_step hcyc hD ⟨j, by omega⟩ ⟨j + 1, hj⟩ rfl V hV
 
 variable (B) in
-/-- **Every minimal trapezium decomposes into θ-bands** glued up to spelling, with the bottom,
-top and history read off the contour. -/
-theorem exists_decomp (hcyc : S.cyclic = true) (hD : D.IsMinimal) : Nonempty B.Decomp :=
+/-- **Every trapezium decomposes into θ-bands** glued up to spelling, with the bottom, top and
+history read off the contour: a dipole-free diagram over `M(S)` (`S` cyclic) with the contour of
+a trapezium. -/
+theorem exists_decomp (hcyc : S.cyclic = true) (hD : D.DipoleFree) : Nonempty B.Decomp :=
   exists_decomp_of_glue hD (B.tbandGlue hcyc hD)
+
+variable (B) in
+/-- **Lemma 7.2 of W25** (Lemma 6.4 of W20) for trapezia given by their contour: for a
+dipole-free diagram over `M(S)` (`S` cyclic) with the contour of a trapezium, the label of the
+bottom spells an admissible word `W`, the label of the top an admissible word `W'`, and there is a
+reduced computation `W → ⋯ → W'` whose history is the history of the trapezium; its length is the
+height, and the base of the trapezium is the base of `W`. -/
+theorem lemma72 (hcyc : S.cyclic = true) (hD : D.DipoleFree) :
+    ∃ W W' : SMachineEmulation.Word Q Y, Spells S B.bottom W ∧ Spells S B.top W' ∧
+      S.ReducedComp W B.history W' ∧ B.history.length = B.height ∧
+        B.base = S.toHardware.base W :=
+  B.exists_reducedComp_of_decomp hcyc (mRels_subset ∅) hD (B.exists_decomp hcyc hD).some
 
 variable (B) in
 /-- **Lemma 7.2 of W25** (Lemma 6.4 of W20) for minimal trapezia given by their contour. -/
@@ -273,9 +288,24 @@ theorem lemma72_of_isMinimal (hcyc : S.cyclic = true) (hD : D.IsMinimal) :
     ∃ W W' : SMachineEmulation.Word Q Y, Spells S B.bottom W ∧ Spells S B.top W' ∧
       S.ReducedComp W B.history W' ∧ B.history.length = B.height ∧
         B.base = S.toHardware.base W :=
-  B.exists_reducedComp_of_decomp hcyc (mRels_subset ∅) hD.dipoleFree (B.exists_decomp hcyc hD).some
+  B.lemma72 hcyc hD.dipoleFree
 
 end TrapeziumBoundary
+
+/-- **Lemma 7.2 of W25** (Lemma 6.4 of W20) for trapezia (`IsTrapezium`: a dipole-free diagram over
+`M(S)` whose contour has the shape of a trapezium), with any reading `B` of the contour as a
+trapezium. -/
+theorem IsTrapezium.lemma72 (hcyc : S.cyclic = true) (hT : IsTrapezium S D)
+    (B : TrapeziumBoundary S D) :
+    ∃ W W' : SMachineEmulation.Word Q Y, Spells S B.bottom W ∧ Spells S B.top W' ∧
+      S.ReducedComp W B.history W' ∧ B.history.length = B.height ∧
+        B.base = S.toHardware.base W :=
+  B.lemma72 hcyc hT.1
+
+/-- **Every trapezium decomposes into θ-bands** (`IsTrapezium`, `S` cyclic). -/
+theorem IsTrapezium.exists_decomp (hcyc : S.cyclic = true) (hT : IsTrapezium S D)
+    (B : TrapeziumBoundary S D) : Nonempty B.Decomp :=
+  B.exists_decomp hcyc hT.1
 
 end SDiagram
 
