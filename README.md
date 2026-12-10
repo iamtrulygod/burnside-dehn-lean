@@ -132,9 +132,18 @@ W20 = arXiv:2010.05381 §6):
   (`SDiagram.wtG_le_sum_trapezia_capGw`). `SpTrapezium` describes a whole diagram as a stack of θ-bands without
   a-cells, so it is not used here.
 * `MMinimal`: M-minimal diagrams (W20 §8.1, W25 §9.1: conditions (MM1) and (MM2), `SDiagram.IsMMinimal`, with
-  a-bands of any length, 0 included). In an M-minimal diagram two a-cells sharing an edge are equal
-  (`IsMMinimal.eq_of_edge_mem`). The (MM1) step of W20 Lemma 8.3(2) is `IsMMinimal.false_of_aCell_inside`: if the
-  inside of a θ-annulus holds only a-cells, every a-cell there shares an edge with itself.
+  a-bands of any length, 0 included). (MM1) has the papers' wording (W20 §8.1 and W25 §9.1 agree): the edges of
+  `∂π` are the darts of `π`, counted with multiplicity as in `|∂π|`; an edge starts an a-band crossing `T` if some
+  a-band (of (θ, a)-cells, any length) has its first edge there and a cell in common with `T`; `T` is any θ-band
+  (annuli included). (MM2) is stated for a-bands with both ends on a-cells, which are maximal. In an M-minimal
+  diagram two a-cells sharing an edge are equal (`IsMMinimal.eq_of_edge_mem`). The (MM1) step of W20 Lemma 8.3(2) is
+  `IsMMinimal.false_of_aCell_inside`: if the inside of a θ-annulus holds only a-cells, every a-cell there shares an
+  edge with itself.
+* `ThetaAnnulusNest`: θ-annuli inside θ-annuli (proof of W20 Lemma 8.3(2)). A cell with a θ-edge inside a θ-annulus
+  `T` lies on a θ-annulus all of whose cells are inside `T` (`SDiagram.exists_tAnnulus_inside_tAnnulus`), since a
+  θ-band entering a cell of `T` through a θ-edge would be a segment of `T`. If no cell inside `T` has a θ-edge
+  (`T` innermost), all cells inside `T` are a-cells (`SDiagram.isACell_inside_of_innermost`), and an M-minimal
+  diagram has no cell inside `T` sharing no edge with itself (`SDiagram.IsMMinimal.false_of_innermost`).
 * `ACellSelfGlue`: W25 Lemma 8.4 (W20 Lemma 8.2) is false for a-bands of length 0, that is, for an a-cell glued to
   itself along an a-edge. The paper's argument (the contour label of the a-cell is cyclically reduced, so the band
   has positive length) only excludes consecutive edges. Counterexample (`not_no_aBand_two_ends`, `exists_selfGlued`):
@@ -256,18 +265,19 @@ cells (`AnnuliOmegaAnnulus`). Not done: which trapezium regions are special for 
 a-trapezia depend on the machine: bases, Move-full bases, step histories), and the derivation of a
 `TrapeziumRegion` from the papers' a-trapezia given as diagrams (the regions are described by their contour edges).
 Of W25 Lemma 9.1 (W20 Lemma 8.3) done are the absence of (θ, q)-cells in the region of a θ-annulus
-(`ThetaAnnulusRegion`) and the (MM1) step of part (2) (`MMinimal`); not done are the contour label of that region
-(a word over the tape alphabet of the special input sector, which depends on the machine) and the rest of part (2):
-the containment order on θ-annuli (a θ-annulus inside `T` bounds a smaller region, so a minimal `T` has only
-a-cells inside), the case of an empty inside (the papers find cancellable cells in `T`), and an a-cell inside `T`
+(`ThetaAnnulusRegion`), the (MM1) step of part (2) (`MMinimal`) and part (2) for an innermost θ-annulus with a cell
+inside that shares no edge with itself (`ThetaAnnulusNest`); not done are the contour label of that region (a word
+over the tape alphabet of the special input sector, which depends on the machine) and the rest of part (2): the
+nesting of cycle sides (the θ-annulus inside `T` found by `exists_tAnnulus_inside_tAnnulus` bounds a region
+strictly inside that of `T`, so an innermost θ-annulus exists), the case of an empty inside (the papers find cancellable cells in `T`), and an a-cell inside `T`
 sharing an edge with itself. The papers exclude the last case by Lemma 8.4, which is false for a-bands of length 0
 (`ACellSelfGlue`). A possible route in M-minimal diagrams: the loop of such an a-cell encloses cells, since
 a-relators are cyclically reduced; a cell next to the loop is the a-cell itself (a smaller loop), another a-cell
 (against (MM2)) or a (θ, a)-cell, whose θ-band closes up into a smaller θ-annulus. This also needs the containment
 order. Not done either: the
-designs lemma W25 10.15 (Ol'shanskii's Lemma 8.2). Its source is not among the references used here, and a model
-must keep the planarity of the arcs: without it the statement fails (arcs as paths in the tree dual to the chords
-can be long with small pairwise overlaps). Also not done: the other results of W25 §9–13 marked as not formalized
+designs lemma W25 10.15: Ol'shanskii, J. Comb. Algebra 2 (2018), arXiv:1710.00550, §8 (Theorem 8.2, cited in W25
+as Lemma 8.2, with Definition 8.1 and Lemma 8.3). A model must keep the planarity of the arcs: without it the
+statement fails (arcs as paths in the tree dual to the chords can be long with small pairwise overlaps). Also not done: the other results of W25 §9–13 marked as not formalized
 in `notes/CITED.md` (among them 9.20, 9.21, 10.1, 10.2, 10.9).
 
 ## Plan
