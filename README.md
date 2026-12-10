@@ -338,10 +338,7 @@ Of W25 Lemma 9.1 (W20 Lemma 8.3) done are the absence of (θ, q)-cells in the re
 (`ThetaAnnulusRegion`) and all of part (2) (`ThetaAnnulusMMinimal`, `SDiagram.IsMMinimal.no_tAnnulus`; the
 self-glued a-cell case, which the papers exclude by the false length-0 case of Lemma 8.4, is proved from planarity,
 cyclically reduced relators and (MM2) for a-bands of length 0); not done is the contour label of that region (a word
-over the tape alphabet of the special input sector, which depends on the machine). Not done either: the
-designs lemma W25 10.15: Ol'shanskii, J. Comb. Algebra 2 (2018), arXiv:1710.00550, §8 (Theorem 8.2, cited in W25
-as Lemma 8.2, with Definition 8.1 and Lemma 8.3). A model must keep the planarity of the arcs: without it the
-statement fails (arcs as paths in the tree dual to the chords can be long with small pairwise overlaps). Of W25 Lemmas 9.20 and 9.21 (W20 Lemmas 8.8, 8.9) done are the definitions (`Comb`) and the
+over the tape alphabet of the special input sector, which depends on the machine). Of W25 Lemmas 9.20 and 9.21 (W20 Lemmas 8.8, 8.9) done are the definitions (`Comb`) and the
 word combinatorics of tight bases (`TightBase`); not done are the inequalities of Lemma 9.20 (weight, height,
 basic width and a-lengths of a comb; they need the a-cell perimeter count `Σ|∂π| ≤ bh + α`, whose
 machine-specific input is that a (θ, q)-cell has at most one a-edge of the special input sector, and the
@@ -355,6 +352,20 @@ satisfy (M1) and (M2), and the (M1) step of Lemma 10.9 (the transposition of an
 a-cell and a θ-band, which also uses the machine-specific Lemmas 10.6 and 10.7 to exclude disks), so Lemma
 10.9 is reduced to (M1) for a diminished diagram (`IsDiminished.isMinimal_of_m1`). Also not done: the other
 results of W25 §9–13 marked as not formalized in `notes/CITED.md`.
+
+
+**Designs in a disk (Ol'shanskii 2018, §8).** `BurnsideDehn/Designs/` formalizes §8 of A. Yu. Ol'shanskii,
+*Polynomially-bounded Dehn functions of groups*, J. Comb. Algebra 2 (2018), arXiv:1710.00550, cited in W25 as
+Lemma 8.2 (W25 10.15). Designs (disjoint chords and disjoint arcs in a disk) are modelled combinatorially: chords are
+non-crossing integer intervals, regions are recorded by their enclosing chords, arcs are walks in the tree of
+regions, and the planarity of the arcs is kept (pieces of different arcs inside a region have non-interleaving keys
+on its boundary circle; without planarity the statement fails). `Design.PropertyP` is Definition 8.1,
+`Design.exists_maximal` is Lemma 8.3 (arcs extend to arcs joining two different peripheral half-disks; maximality
+`ChordSystem.Extends.eq_of_isLeaf`), and `Design.theorem_8_2` / `Design.exists_const` is Theorem 8.2 with the explicit
+constant: Property P(λ, n) for 0 < λ < 1 implies ℓ(Q) ≤ ((2n − 1)/λ)·#T. The proof uses a parity argument for the
+non-interleaving of the ends of disjoint arcs (`Design.ends_noncross`) and the special case of Harary, Cor. 11.9,
+that a graph drawn without interleaving edges on points of a line has a vertex of degree at most 2
+(`exists_le_two_neighbours`; not in Mathlib). No gap was found in the printed proof.
 
 ## Plan
 

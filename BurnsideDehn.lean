@@ -81,6 +81,14 @@ import BurnsideDehn.SDiagram.SignatureSubdiagram
 import BurnsideDehn.SDiagram.DiminishedAnnulus
 import BurnsideDehn.SDiagram.TightBase
 import BurnsideDehn.SDiagram.Comb
+import BurnsideDehn.Designs.Basic
+import BurnsideDehn.Designs.Walk
+import BurnsideDehn.Designs.Parity
+import BurnsideDehn.Designs.Face
+import BurnsideDehn.Designs.Outerplanar
+import BurnsideDehn.Designs.Extension
+import BurnsideDehn.Designs.Reduce
+import BurnsideDehn.Designs.Theorem82
 import BurnsideDehn.InitialEmbedding
 
 /-!
