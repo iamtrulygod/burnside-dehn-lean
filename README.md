@@ -94,6 +94,10 @@ W20 = arXiv:2010.05381 §6):
   spelling (`TrapeziumBoundary.exists_reducedComp_of_decomp`). Gluing up to cancellations of tape letters gives the
   gluing of `SpTrapezium` (`IsTBand.spells_of_tapeRed`), and a non-interleaving matching of the darts along the
   corridor between two bands gives such a gluing (`exists_tapeRed_corridor`).
+* `TrapeziumDecomp*`: for a cyclic S-machine, every minimal diagram over M(S) with the contour of a trapezium
+  decomposes into its maximal θ-bands, glued up to spelling, with bottom, top and history read off the contour
+  (`TrapeziumBoundary.exists_decomp`); hence W25 Lemma 7.2 / W20 Lemma 6.4 for minimal trapezia
+  (`TrapeziumBoundary.lemma72_of_isMinimal`).
 
 Differences from the papers in `SDiagram`: the relators of M(S) and the hub are reduced words for the relators of
 `s-machine-emulation-lean` (the same relation sets, `mk_image_mRels`, `mk_image_gRels`), but each relator ω ∈ Ω of
@@ -110,8 +114,9 @@ its decomposition into θ-bands, which W25 obtains from Lemma 7.1 for a diagram 
 the band lemma and Lemma 7.2 assume a cyclic S-machine and a dipole-free diagram; a side of a band spells a word
 (`Spells`) when the state letters agree and the tape words are equal in F(Y); the bottom of the paper's j-th band is
 the top label of that band in the band API. Not done: analogues of Lemma 7.1 over M_Ω(S), G(S), G_Ω(S) beyond the
-generic layer of `Annuli`; the decomposition into θ-bands of a minimal diagram
-with the contour of a trapezium (`TrapeziumBoundary.Decomp`, the use the papers make of Lemma 7.1).
+generic layer of `Annuli`; Lemmas 7.1 and 7.2 for reduced (dipole-free) diagrams
+that are not of least area (the papers state them for reduced diagrams; here they are proved for minimal ones), and Lemma
+7.2 for S-machines that are not cyclic.
 
 ## Plan
 
