@@ -83,6 +83,14 @@ W20 = arXiv:2010.05381 §6):
   (`TrapeziumConstrDef`): consecutive bands meet along words that spell the same S-machine word rather than along
   equal words, since literal equality fails for trapezia in general (the file gives an example); every `Trapezium` is
   an `SpTrapezium`, and Lemma 7.2 holds for `SpTrapezium` (`SpTrapezium.exists_reducedComp`).
+* `TrapeziumBoundary`, `TrapeziumBoundaryWords`: trapezia by their contour, as W25 §7.3 / W20 §6.3 define them: a
+  dipole-free diagram over M(S) whose contour reads p₁⁻¹q₁p₂q₂⁻¹, with p₁, p₂ sides of q-bands and q₁, q₂ the parts of
+  sides of θ-bands from their first to their last q-edge (`TrapeziumBoundary`, `IsTrapezium`); bottom, top, sides,
+  history, height and base read off the contour (`TrapeziumBoundary.contour_label`, `history_eq_right`,
+  `history_length`). Lemma 7.2 in this form for a trapezium given with a decomposition into θ-bands glued up to
+  spelling (`TrapeziumBoundary.exists_reducedComp_of_decomp`). Gluing up to cancellations of tape letters gives the
+  gluing of `SpTrapezium` (`IsTBand.spells_of_tapeRed`), and a non-interleaving matching of the darts along the
+  corridor between two bands gives such a gluing (`exists_tapeRed_corridor`).
 
 Differences from the papers in `SDiagram`: the relators of M(S) and the hub are reduced words for the relators of
 `s-machine-emulation-lean` (the same relation sets, `mk_image_mRels`, `mk_image_gRels`), but each relator ω ∈ Ω of
@@ -99,7 +107,8 @@ its decomposition into θ-bands, which W25 obtains from Lemma 7.1 for a diagram 
 the band lemma and Lemma 7.2 assume a cyclic S-machine and a dipole-free diagram; a side of a band spells a word
 (`Spells`) when the state letters agree and the tape words are equal in F(Y); the bottom of the paper's j-th band is
 the top label of that band in the band API. Not done: analogues of Lemma 7.1 over M_Ω(S), G(S), G_Ω(S) beyond the
-generic layer of `Annuli`; trapezia defined by their boundary; that the diagram built for Lemma 7.3 is dipole-free (the
+generic layer of `Annuli`; the decomposition into θ-bands of a minimal diagram
+with the contour of a trapezium (`TrapeziumBoundary.Decomp`, the use the papers make of Lemma 7.1); that the diagram built for Lemma 7.3 is dipole-free (the
 papers' trapezia are reduced diagrams).
 
 ## Plan
