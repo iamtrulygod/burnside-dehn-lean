@@ -25,10 +25,10 @@ a θ-annulus `T` that is minimal for containment, so that the region inside `T` 
 (by part (1) and minimality), and finds an a-cell `π` inside `T` all of whose edges start a-bands
 that cross `T`, against (MM1). `IsMMinimal.false_of_aCell_inside` is this last step: if every cell
 inside a θ-annulus is an a-cell, an a-cell inside it that shares no edge with itself contradicts
-(MM1) and (MM2). Not formalized: the containment order on θ-annuli (that a θ-annulus inside `T`
-bounds a smaller region), the case of an empty inside, and the case of an a-cell inside `T` that
-shares an edge with itself. The papers exclude the last case by Lemma 8.2 (W25 Lemma 8.4), which is
-false for a-bands of length `0` (`ACellSelfGlue`).
+(MM1) and (MM2). The other steps (the containment order on θ-annuli, the case of an empty inside,
+and the case of an a-cell inside `T` that shares an edge with itself) and the lemma itself,
+`IsMMinimal.no_tAnnulus`, are in `ThetaAnnulusMMinimal`. The papers exclude the last case by
+Lemma 8.2 (W25 Lemma 8.4), which is false for a-bands of length `0` (`ACellSelfGlue`).
 
 ## Main definitions
 

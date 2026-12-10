@@ -144,6 +144,22 @@ W20 = arXiv:2010.05381 §6):
   θ-band entering a cell of `T` through a θ-edge would be a segment of `T`. If no cell inside `T` has a θ-edge
   (`T` innermost), all cells inside `T` are a-cells (`SDiagram.isACell_inside_of_innermost`), and an M-minimal
   diagram has no cell inside `T` sharing no edge with itself (`SDiagram.IsMMinimal.false_of_innermost`).
+* `CellLoop`, `ThetaAnnulusMMinimal`: **W25 Lemma 9.1(2) = W20 Lemma 8.3(2)**: an M-minimal diagram over M_Ω(S) has
+  no θ-annulus (`SDiagram.IsMMinimal.no_tAnnulus`, for every diagram over a presentation with relators in M_Ω(S),
+  closed components allowed; `SDiagram.IsMMinimal.no_tAnnulus_mΩ` over the canonical presentation). Steps: nested
+  cycles of cells (`Diagram.IsCellCycle.exists_side_nest`: if the cells of a cycle `C'` lie on side `s` of a cycle
+  `C`, the side of `C'` away from `C` lies inside side `s`; this also covers closed components, where neither side
+  meets the contour), hence an innermost θ-annulus (`SDiagram.exists_innermost_tAnnulus`); no θ-annulus with an
+  empty inside, since two of its (θ, a)-cells would cancel (`SDiagram.false_of_tAnnulus_empty`); no a-cell glued to
+  itself inside an innermost θ-annulus (`SDiagram.IsMMinimal.false_of_selfGlued`). The papers exclude the last case
+  by W20 Lemma 8.2 (W25 Lemma 8.4), which is false for a-bands of length 0 (`ACellSelfGlue`). The proof here: a
+  dart `x` of a cell with `edge x` on the same cell gives a loop of the dual map (`Diagram.isCellCycle_loop`), which
+  separates; consecutive darts of a cell are never paired, since relators are cyclically reduced
+  (`Diagram.face_ne_edge`), and the self-gluings of a cell do not cross, so each side of the loop carries a dart of
+  the cell paired with a dart of another cell or of the contour (`Diagram.loop_exists_free`). On the side of the
+  loop away from the θ-annulus such a cell would be an a-cell inside the innermost annulus; by (MM2) for a-bands of
+  length 0 its darts are paired among themselves, so it is a whole component (`Diagram.mem_of_components_of_closed`),
+  which is impossible on a side of the loop. Only (MM2) for a-bands of length 0 is used in this case.
 * `ACellSelfGlue`: W25 Lemma 8.4 (W20 Lemma 8.2) is false for a-bands of length 0, that is, for an a-cell glued to
   itself along an a-edge. The paper's argument (the contour label of the a-cell is cyclically reduced, so the band
   has positive length) only excludes consecutive edges. Counterexample (`not_no_aBand_two_ends`, `exists_selfGlued`):
@@ -265,16 +281,10 @@ cells (`AnnuliOmegaAnnulus`). Not done: which trapezium regions are special for 
 a-trapezia depend on the machine: bases, Move-full bases, step histories), and the derivation of a
 `TrapeziumRegion` from the papers' a-trapezia given as diagrams (the regions are described by their contour edges).
 Of W25 Lemma 9.1 (W20 Lemma 8.3) done are the absence of (θ, q)-cells in the region of a θ-annulus
-(`ThetaAnnulusRegion`), the (MM1) step of part (2) (`MMinimal`) and part (2) for an innermost θ-annulus with a cell
-inside that shares no edge with itself (`ThetaAnnulusNest`); not done are the contour label of that region (a word
-over the tape alphabet of the special input sector, which depends on the machine) and the rest of part (2): the
-nesting of cycle sides (the θ-annulus inside `T` found by `exists_tAnnulus_inside_tAnnulus` bounds a region
-strictly inside that of `T`, so an innermost θ-annulus exists), the case of an empty inside (the papers find cancellable cells in `T`), and an a-cell inside `T`
-sharing an edge with itself. The papers exclude the last case by Lemma 8.4, which is false for a-bands of length 0
-(`ACellSelfGlue`). A possible route in M-minimal diagrams: the loop of such an a-cell encloses cells, since
-a-relators are cyclically reduced; a cell next to the loop is the a-cell itself (a smaller loop), another a-cell
-(against (MM2)) or a (θ, a)-cell, whose θ-band closes up into a smaller θ-annulus. This also needs the containment
-order. Not done either: the
+(`ThetaAnnulusRegion`) and all of part (2) (`ThetaAnnulusMMinimal`, `SDiagram.IsMMinimal.no_tAnnulus`; the
+self-glued a-cell case, which the papers exclude by the false length-0 case of Lemma 8.4, is proved from planarity,
+cyclically reduced relators and (MM2) for a-bands of length 0); not done is the contour label of that region (a word
+over the tape alphabet of the special input sector, which depends on the machine). Not done either: the
 designs lemma W25 10.15: Ol'shanskii, J. Comb. Algebra 2 (2018), arXiv:1710.00550, §8 (Theorem 8.2, cited in W25
 as Lemma 8.2, with Definition 8.1 and Lemma 8.3). A model must keep the planarity of the arcs: without it the
 statement fails (arcs as paths in the tree dual to the chords can be long with small pairwise overlaps). Also not done: the other results of W25 §9–13 marked as not formalized
