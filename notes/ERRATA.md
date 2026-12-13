@@ -5,6 +5,11 @@
 > later results of the paper use. Statements are about the arXiv version(s) named;
 > page numbers refer to those PDFs.
 
+Sections. (A) the printed statement is false; (B) the printed proof has a gap, or the statement needs an extra
+hypothesis; (C) typos, wrong cross-references, numbering, wrong citations; (D) choices the paper leaves open (not
+errata); (E) where the Lean statement proves more than the paper states (not errata). A statement that is narrower
+than the paper anywhere is not listed in (E).
+
 Papers, with the abbreviations used in this repository's notes:
 
 * W20: Francis Wagner, *Torsion subgroups of groups with quadratic Dehn function*, arXiv:2010.05381.
@@ -172,10 +177,10 @@ the papers.
 * Section 2.1 of the papers: diagrams here have no 0-cells and may have extra closed components, and
   "dipole-free" replaces "reduced"; dipole-free only excludes cancellable pairs of cells sharing an edge, which
   is weaker than "reduced", so the lemmas stated for dipole-free diagrams cover reduced ones.
-* Lemmas 7.1 and 8.3: the (θ, q)- and (θ, a)-annulus statements, and the statement that two bands cross at
-  most once, are proved without the papers' condition on the corner cells (a strengthening); "a maximal θ-band
-  and a maximal q-band (a-band) that cross have exactly one common cell" is stated as "any θ-band and q-band
-  (a-band) have at most one common cell".
+* Lemmas 7.1 and 8.3: the (θ, q)- and (θ, a)-annulus statements and the statement that two bands cross at most
+  once are proved without the papers' condition on the corner cells (see (E)); "a maximal θ-band and a maximal
+  q-band (a-band) that cross have exactly one common cell" is stated as "any θ-band and q-band (a-band) have at
+  most one common cell".
 * Diagrams over the groups of S-machines: the q-bands and θ-bands are bands for all q-letters and all θ-letters
   rather than for one part `Q_i` or one rule; histories and bases are not freely reduced; each relator `ω ∈ Ω`
   of `M_Ω(S)` and `G_Ω(S)` is replaced by its cyclic reduction, so the relation sets agree with the papers'
@@ -185,5 +190,17 @@ the papers.
   statement fails (`BurnsideDehn/Designs/Basic.lean`).
 * Lemma 10.1: the region of an innermost θ-annulus is the side of a simple closed path; the notes say this is
   geometric, taken for granted in the papers, and it is a hypothesis here (`TAnnulusRegion`).
+
+## (E) Where the Lean statement proves more than the paper
+
+These are not errata. Each row is a Lean theorem whose statement says strictly more than the printed one
+(weaker hypotheses, a stronger conclusion, or a wider range of the parameters), with no other hypothesis added.
+A theorem that is narrower than the paper in some respect is not listed here.
+
+| Where in the paper | What the paper states | What the Lean theorem proves | Lean name | Item |
+|---|---|---|---|---|
+| W25 Lemma 7.1 (= W20 Lemma 6.1), `(θ, q)`-annuli | a reduced diagram over `M(S)` has no `(θ, q)`-annulus, an annulus whose two corner cells have edges on the outer contour of the annulus | no `(θ, q)`-annulus in the combinatorial sense (a `θ`-band and a `q`-band with common first and last cells and no other common cell), without the condition on the corner cells, in a dipole-free diagram (dipole-free is weaker than reduced, (D)) | `BurnsideDehn.SDiagram.no_crossAnnulus_of_dipoleFree` (`AnnuliReduced.lean`) | (D) |
+| W25 Lemma 7.1 (= W20 Lemma 6.1), `(θ, a)`-annuli | the same for `(θ, a)`-annuli | the same without the corner condition | `BurnsideDehn.SDiagram.no_crossAnnulusA_of_dipoleFree` (`AnnuliReduced.lean`) | (D) |
+| W25 Lemma 7.1, consequence | a maximal `θ`-band and a maximal `q`-band (`a`-band) that cross have exactly one common cell | any `θ`-band and `q`-band (`a`-band) have at most one common cell, given that there are no annuli of the combinatorial kind above | `BurnsideDehn.Diagram.cross_at_most_once` (`Diagram/Band.lean`) | (D) |
 
 These entries are about the printed arXiv versions named above. Each one is checked by a statement in Lean in this repository, but a reading of a paper can still be mistaken: if you think an entry misreads the paper, or you know of a corrected version, please open an issue.
