@@ -239,6 +239,8 @@ W20 = arXiv:2010.05381 §6):
   elementary (retractions x_{x,j′} ↦ x or 1) instead of diagrammatic, and Lemma 13.5 does not use Lemma 13.2.
   Relators are elements of F(X) (Mathlib's `PresentedGroup`); a presentation `P` of this library has group
   `PresentedGroup (FreeGroup.mk '' P.rels)`. The presentation P̃ as a `Presentation` (relators r̃ as words) is not built.
+* `notes/ERRATA.md`: the statements of W20 and W25 that are false as printed or need an added hypothesis, with the Lean
+  counterexamples and the corrected forms.
 * `notes/CITED.md`: the results W25 Sections 9–13 cite from W20 and other papers, where they are used, whether they
   are machine-independent, and their Lean names.
 * `TrapeziumBand`, `Trapezium`, `TrapeziumBuild`: trapezia (W25 §7.3, W20 §6.3). The band lemma for cyclic
